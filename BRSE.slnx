@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BRSE.Physics/BRSE.Physics.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BRSE.Physics.Tests/BRSE.Physics.Tests.csproj" />
+  </Folder>
+</Solution>
