@@ -1,0 +1,98 @@
+namespace BRSE.Core.Structures;
+
+public struct Matrix2x2
+{
+    public float M11;
+    public float M12;
+    public float M21;
+    public float M22;
+
+    public Matrix2x2(float m11, float m12, float m21, float m22)
+    {
+        M11 = m11;
+        M12 = m12;
+        M21 = m21;
+        M22 = m22;
+    }
+
+    public override string ToString()
+    {
+        return $"Matrix2x2({M11}, {M12}, {M21}, {M22})";
+    }
+
+    public static Matrix2x2 Identity => new(1f, 0f, 0f, 1f);
+
+    public static Matrix2x2 operator *(Matrix2x2 a, Matrix2x2 b)
+    {
+        return new Matrix2x2(
+            a.M11 * b.M11 + a.M12 * b.M21,
+            a.M11 * b.M12 + a.M12 * b.M22,
+            a.M21 * b.M11 + a.M22 * b.M21,
+            a.M21 * b.M12 + a.M22 * b.M22);
+    }
+
+    public static Vector2 operator *(Matrix2x2 matrix, Vector2 vector)
+    {
+        return new Vector2(
+            matrix.M11 * vector.X + matrix.M12 * vector.Y,
+            matrix.M21 * vector.X + matrix.M22 * vector.Y);
+    }
+
+    public static Vector2 operator *(Vector2 vector, Matrix2x2 matrix)
+    {
+        return new Vector2(
+            vector.X * matrix.M11 + vector.Y * matrix.M21,
+            vector.X * matrix.M12 + vector.Y * matrix.M22);
+    }
+
+    public static Matrix2x2 Multiply(Matrix2x2 a, Matrix2x2 b)
+    {
+        return a * b;
+    }
+
+    public Matrix2x2 Multiply(Matrix2x2 other)
+    {
+        return this * other;
+    }
+
+    public Vector2 Multiply(Vector2 vector)
+    {
+        return this * vector;
+    }
+
+    public static Vector2 Multiply(Matrix2x2 matrix, Vector2 vector)
+    {
+        return matrix * vector;
+    }
+
+    public Matrix2x2 Transpose()
+    {
+        return new Matrix2x2(M11, M21, M12, M22);
+    }
+
+    public Matrix2x2 Transposed()
+    {
+        return Transpose();
+    }
+
+    public float Determinant()
+    {
+        return M11 * M22 - M12 * M21;
+    }
+
+    public Matrix2x2 Inverse()
+    {
+        float determinant = Determinant();
+        if (MathF.Abs(determinant) < 1e-6f)
+        {
+            throw new InvalidOperationException("Matrix is singular and cannot be inverted.");
+        }
+
+        float inverseDeterminant = 1f / determinant;
+        return new Matrix2x2(
+            M22 * inverseDeterminant,
+            -M12 * inverseDeterminant,
+            -M21 * inverseDeterminant,
+            M11 * inverseDeterminant);
+    }
+}
