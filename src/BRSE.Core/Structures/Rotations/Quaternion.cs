@@ -22,6 +22,115 @@ public struct Quaternion
 
     public static Quaternion Identity => new(0f, 0f, 0f, 1f);
 
+    public static Quaternion operator +(Quaternion a, Quaternion b)
+    {
+        return new Quaternion(
+            a.X + b.X,
+            a.Y + b.Y,
+            a.Z + b.Z,
+            a.W + b.W);
+    }
+
+    public static Quaternion operator -(Quaternion a, Quaternion b)
+    {
+        return new Quaternion(
+            a.X - b.X,
+            a.Y - b.Y,
+            a.Z - b.Z,
+            a.W - b.W);
+    }
+
+    public static Quaternion operator -(Quaternion quaternion)
+    {
+        return new Quaternion(
+            -quaternion.X,
+            -quaternion.Y,
+            -quaternion.Z,
+            -quaternion.W);
+    }
+
+    public static Quaternion operator *(Quaternion a, Quaternion b)
+    {
+        return new Quaternion(
+            a.W * b.X + a.X * b.W + a.Y * b.Z - a.Z * b.Y,
+            a.W * b.Y - a.X * b.Z + a.Y * b.W + a.Z * b.X,
+            a.W * b.Z + a.X * b.Y - a.Y * b.X + a.Z * b.W,
+            a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z);
+    }
+
+    public static Quaternion operator *(Quaternion quaternion, float scalar)
+    {
+        return new Quaternion(
+            quaternion.X * scalar,
+            quaternion.Y * scalar,
+            quaternion.Z * scalar,
+            quaternion.W * scalar);
+    }
+
+    public static Quaternion operator *(float scalar, Quaternion quaternion)
+    {
+        return quaternion * scalar;
+    }
+
+    public static Quaternion operator /(Quaternion quaternion, float scalar)
+    {
+        return new Quaternion(
+            quaternion.X / scalar,
+            quaternion.Y / scalar,
+            quaternion.Z / scalar,
+            quaternion.W / scalar);
+    }
+
+    public static Quaternion Add(Quaternion a, Quaternion b)
+    {
+        return a + b;
+    }
+
+    public static Quaternion Subtract(Quaternion a, Quaternion b)
+    {
+        return a - b;
+    }
+
+    public static Quaternion Multiply(Quaternion a, Quaternion b)
+    {
+        return a * b;
+    }
+
+    public static Quaternion Multiply(Quaternion quaternion, float scalar)
+    {
+        return quaternion * scalar;
+    }
+
+    public static Quaternion Divide(Quaternion quaternion, float scalar)
+    {
+        return quaternion / scalar;
+    }
+
+    public override bool Equals(object? obj)
+    {
+        return obj is Quaternion other && this == other;
+    }
+
+    public bool Equals(Quaternion other)
+    {
+        return this == other;
+    }
+
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(X, Y, Z, W);
+    }
+
+    public static bool operator ==(Quaternion a, Quaternion b)
+    {
+        return a.X == b.X && a.Y == b.Y && a.Z == b.Z && a.W == b.W;
+    }
+
+    public static bool operator !=(Quaternion a, Quaternion b)
+    {
+        return !(a == b);
+    }
+
     public float Length => MathF.Sqrt(LengthSquared);
 
     public float LengthSquared => X * X + Y * Y + Z * Z + W * W;

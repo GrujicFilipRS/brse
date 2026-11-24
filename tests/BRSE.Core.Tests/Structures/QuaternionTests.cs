@@ -96,4 +96,46 @@ public class QuaternionTests
         Assert.True(almostIdentity.IsIdentity());
         Assert.False(new Quaternion(0f, 0f, 0f, 0.9f).IsIdentity());
     }
+
+    [Fact]
+    public void Arithmetic_operators_add_subtract_and_multiply_quaternions()
+    {
+        Quaternion a = new(1f, 2f, 3f, 4f);
+        Quaternion b = new(5f, 6f, 7f, 8f);
+
+        Assert.Equal(new Quaternion(6f, 8f, 10f, 12f), a + b);
+        Assert.Equal(new Quaternion(-4f, -4f, -4f, -4f), a - b);
+        Assert.Equal(new Quaternion(24f, 48f, 48f, -6f), a * b);
+
+        Assert.Equal(a + b, Quaternion.Add(a, b));
+        Assert.Equal(a - b, Quaternion.Subtract(a, b));
+        Assert.Equal(a * b, Quaternion.Multiply(a, b));
+    }
+
+    [Fact]
+    public void Scalar_operators_multiply_and_divide_all_components()
+    {
+        Quaternion quaternion = new(2f, 4f, 6f, 8f);
+
+        Assert.Equal(new Quaternion(4f, 8f, 12f, 16f), quaternion * 2f);
+        Assert.Equal(new Quaternion(4f, 8f, 12f, 16f), 2f * quaternion);
+        Assert.Equal(new Quaternion(1f, 2f, 3f, 4f), quaternion / 2f);
+        Assert.Equal(quaternion * 2f, Quaternion.Multiply(quaternion, 2f));
+        Assert.Equal(quaternion / 2f, Quaternion.Divide(quaternion, 2f));
+    }
+
+    [Fact]
+    public void Equality_operators_compare_all_components()
+    {
+        Quaternion a = new(1f, 2f, 3f, 4f);
+        Quaternion b = new(1f, 2f, 3f, 4f);
+        Quaternion c = new(1f, 2f, 3f, 5f);
+
+        Assert.True(a == b);
+        Assert.False(a != b);
+        Assert.True(a != c);
+        Assert.True(a.Equals(b));
+        Assert.True(a.Equals((object)b));
+        Assert.False(a.Equals(c));
+    }
 }
