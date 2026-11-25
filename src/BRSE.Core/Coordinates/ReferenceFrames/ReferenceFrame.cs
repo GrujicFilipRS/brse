@@ -8,14 +8,14 @@ public sealed class ReferenceFrame
 
     public ReferenceFrame? Parent { get; }
 
-    public Vector3 Position { get; }
+    public CartesianCoordinates3D Position { get; }
 
     public Quaternion Orientation { get; }
 
     public ReferenceFrame(
         string name,
         ReferenceFrame? parent,
-        Vector3 position,
+        CartesianCoordinates3D position,
         Quaternion orientation)
     {
         Name = name;
