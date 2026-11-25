@@ -2,20 +2,20 @@ namespace BRSE.Core.Structures;
 
 public struct Matrix3x3
 {
-    public float M11;
-    public float M12;
-    public float M13;
-    public float M21;
-    public float M22;
-    public float M23;
-    public float M31;
-    public float M32;
-    public float M33;
+    public double M11;
+    public double M12;
+    public double M13;
+    public double M21;
+    public double M22;
+    public double M23;
+    public double M31;
+    public double M32;
+    public double M33;
 
     public Matrix3x3(
-        float m11, float m12, float m13,
-        float m21, float m22, float m23,
-        float m31, float m32, float m33)
+        double m11, double m12, double m13,
+        double m21, double m22, double m23,
+        double m31, double m32, double m33)
     {
         M11 = m11;
         M12 = m12;
@@ -34,9 +34,9 @@ public struct Matrix3x3
     }
 
     public static Matrix3x3 Identity => new(
-        1f, 0f, 0f,
-        0f, 1f, 0f,
-        0f, 0f, 1f);
+        1d, 0d, 0d,
+        0d, 1d, 0d,
+        0d, 0d, 1d);
 
     public static Matrix3x3 operator *(Matrix3x3 a, Matrix3x3 b)
     {
@@ -101,7 +101,7 @@ public struct Matrix3x3
         return Transpose();
     }
 
-    public float Determinant()
+    public double Determinant()
     {
         return
             M11 * (M22 * M33 - M23 * M32)
@@ -111,13 +111,13 @@ public struct Matrix3x3
 
     public Matrix3x3 Inverse()
     {
-        float determinant = Determinant();
-        if (MathF.Abs(determinant) < 1e-6f)
+        double determinant = Determinant();
+        if (Math.Abs(determinant) < 1e-6d)
         {
             throw new InvalidOperationException("Matrix is singular and cannot be inverted.");
         }
 
-        float inverseDeterminant = 1f / determinant;
+        double inverseDeterminant = 1d / determinant;
         return new Matrix3x3(
             (M22 * M33 - M23 * M32) * inverseDeterminant,
             (M13 * M32 - M12 * M33) * inverseDeterminant,

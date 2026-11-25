@@ -10,41 +10,41 @@ public class UnitTests
     [Fact]
     public void Unit_converts_to_and_from_si_values()
     {
-        Assert.Equal(1000f, SIUnits.Kilometer.ToSI(1f), 10);
-        Assert.Equal(1f, SIUnits.Kilometer.FromSI(1000f), 10);
-        Assert.Equal(0.01f, SIUnits.Centimeter.ToSI(1f), 10);
-        Assert.Equal(100f, SIUnits.Centimeter.FromSI(1f), 10);
+        Assert.Equal(1000d, SIUnits.Kilometer.ToSI(1d), 10);
+        Assert.Equal(1d, SIUnits.Kilometer.FromSI(1000d), 10);
+        Assert.Equal(0.01d, SIUnits.Centimeter.ToSI(1d), 10);
+        Assert.Equal(100d, SIUnits.Centimeter.FromSI(1d), 10);
     }
 
     [Fact]
     public void Celsius_offset_is_applied_in_both_directions()
     {
-        Assert.Equal(298.15f, SIUnits.Celsius.ToSI(25f), 10);
-        Assert.Equal(25f, SIUnits.Celsius.FromSI(298.15f), 10);
+        Assert.Equal(298.15d, SIUnits.Celsius.ToSI(25d), 10);
+        Assert.Equal(25d, SIUnits.Celsius.FromSI(298.15d), 10);
     }
 
     [Fact]
     public void Unit_rejects_invalid_configuration()
     {
-        Assert.Throws<ArgumentException>(() => new Unit<Length>(" ", 1f));
-        Assert.Throws<ArgumentOutOfRangeException>(() => new Unit<Length>("m", 0f));
-        Assert.Throws<ArgumentOutOfRangeException>(() => new Unit<Length>("m", -1f));
-        Assert.Throws<ArgumentOutOfRangeException>(() => new Unit<Length>("m", float.NaN));
-        Assert.Throws<ArgumentOutOfRangeException>(() => new Unit<Length>("m", float.PositiveInfinity));
-        Assert.Throws<ArgumentOutOfRangeException>(() => new Unit<Length>("m", 1f, float.NaN));
+        Assert.Throws<ArgumentException>(() => new Unit<Length>(" ", 1d));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Unit<Length>("m", 0d));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Unit<Length>("m", -1d));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Unit<Length>("m", double.NaN));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Unit<Length>("m", double.PositiveInfinity));
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Unit<Length>("m", 1d, double.NaN));
     }
 
     [Fact]
     public void UnitConverter_converts_values_and_quantities()
     {
-        Assert.Equal(100f, UnitConverter.ConvertValue(1f, SIUnits.Meter, SIUnits.Centimeter), 10);
-        Assert.Equal(36f, UnitConverter.ConvertValue(10f, SIUnits.MetersPerSecond, SIUnits.KilometersPerHour), 10);
+        Assert.Equal(100d, UnitConverter.ConvertValue(1d, SIUnits.Meter, SIUnits.Centimeter), 10);
+        Assert.Equal(36d, UnitConverter.ConvertValue(10d, SIUnits.MetersPerSecond, SIUnits.KilometersPerHour), 10);
 
-        Quantity<Length> distance = new(2f, SIUnits.Kilometer);
+        Quantity<Length> distance = new(2d, SIUnits.Kilometer);
         Quantity<Length> converted = UnitConverter.Convert(distance, SIUnits.Meter);
 
-        Assert.Equal(2000f, converted.SIValue, 10);
-        Assert.Equal(2000f, converted.Value, 10);
+        Assert.Equal(2000d, converted.SIValue, 10);
+        Assert.Equal(2000d, converted.Value, 10);
         Assert.Equal(SIUnits.Meter, converted.Unit);
     }
 }

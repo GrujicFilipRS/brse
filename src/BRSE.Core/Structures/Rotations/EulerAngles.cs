@@ -2,11 +2,11 @@ namespace BRSE.Core.Structures;
 
 public struct EulerAngles
 {
-    public float Pitch;
-    public float Yaw;
-    public float Roll;
+    public double Pitch;
+    public double Yaw;
+    public double Roll;
 
-    public EulerAngles(float pitch, float yaw, float roll)
+    public EulerAngles(double pitch, double yaw, double roll)
     {
         Pitch = pitch;
         Yaw = yaw;
@@ -18,7 +18,7 @@ public struct EulerAngles
         return $"EulerAngles({Pitch}, {Yaw}, {Roll})";
     }
 
-    public static EulerAngles Zero => new(0f, 0f, 0f);
+    public static EulerAngles Zero => new(0d, 0d, 0d);
 
     public static EulerAngles operator +(EulerAngles a, EulerAngles b)
     {
@@ -41,7 +41,7 @@ public struct EulerAngles
         return new EulerAngles(-angles.Pitch, -angles.Yaw, -angles.Roll);
     }
 
-    public static EulerAngles operator *(EulerAngles angles, float scalar)
+    public static EulerAngles operator *(EulerAngles angles, double scalar)
     {
         return new EulerAngles(
             angles.Pitch * scalar,
@@ -49,7 +49,7 @@ public struct EulerAngles
             angles.Roll * scalar);
     }
 
-    public static EulerAngles operator *(float scalar, EulerAngles angles)
+    public static EulerAngles operator *(double scalar, EulerAngles angles)
     {
         return angles * scalar;
     }
@@ -82,29 +82,29 @@ public struct EulerAngles
     public EulerAngles ToRadians()
     {
         return new EulerAngles(
-            Pitch * MathF.PI / 180f,
-            Yaw * MathF.PI / 180f,
-            Roll * MathF.PI / 180f);
+            Pitch * Math.PI / 180d,
+            Yaw * Math.PI / 180d,
+            Roll * Math.PI / 180d);
     }
 
     public EulerAngles ToDegrees()
     {
         return new EulerAngles(
-            Pitch * 180f / MathF.PI,
-            Yaw * 180f / MathF.PI,
-            Roll * 180f / MathF.PI);
+            Pitch * 180d / Math.PI,
+            Yaw * 180d / Math.PI,
+            Roll * 180d / Math.PI);
     }
 
-    private static float WrapAngle(float angle, float minimum, float maximum)
+    private static double WrapAngle(double angle, double minimum, double maximum)
     {
-        float range = maximum - minimum;
-        if (range <= 0f)
+        double range = maximum - minimum;
+        if (range <= 0d)
         {
             throw new ArgumentOutOfRangeException(nameof(maximum));
         }
 
         angle = (angle - minimum) % range;
-        if (angle < 0f)
+        if (angle < 0d)
         {
             angle += range;
         }
@@ -114,9 +114,9 @@ public struct EulerAngles
 
     public EulerAngles Normalize()
     {
-        float wrappedPitch = WrapAngle(Pitch, -MathF.PI, MathF.PI);
-        float wrappedYaw = WrapAngle(Yaw, -MathF.PI, MathF.PI);
-        float wrappedRoll = WrapAngle(Roll, -MathF.PI, MathF.PI);
+        double wrappedPitch = WrapAngle(Pitch, -Math.PI, Math.PI);
+        double wrappedYaw = WrapAngle(Yaw, -Math.PI, Math.PI);
+        double wrappedRoll = WrapAngle(Roll, -Math.PI, Math.PI);
         return this = new EulerAngles(wrappedPitch, wrappedYaw, wrappedRoll);
     }
 
@@ -126,7 +126,7 @@ public struct EulerAngles
         return result.Normalize();
     }
 
-    public EulerAngles WrapAngles(float minimum, float maximum)
+    public EulerAngles WrapAngles(double minimum, double maximum)
     {
         return this = new EulerAngles(
             WrapAngle(Pitch, minimum, maximum),
@@ -136,13 +136,13 @@ public struct EulerAngles
 
     public EulerAngles WrapAngles()
     {
-        return WrapAngles(-MathF.PI, MathF.PI);
+        return WrapAngles(-Math.PI, Math.PI);
     }
 
     public static EulerAngles WrapAngles(
         EulerAngles angles,
-        float minimum,
-        float maximum)
+        double minimum,
+        double maximum)
     {
         return angles.WrapAngles(minimum, maximum);
     }

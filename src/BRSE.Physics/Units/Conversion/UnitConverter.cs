@@ -18,13 +18,13 @@ public static class UnitConverter
         return quantity.ToUnit(targetUnit);
     }
 
-    public static float ConvertValue<TKind>(
-        float value,
+    public static double ConvertValue<TKind>(
+        double value,
         Unit<TKind> sourceUnit,
         Unit<TKind> targetUnit)
         where TKind : IQuantityKind
     {
-        float siValue = sourceUnit.ToSI(value);
+        double siValue = sourceUnit.ToSI(value);
 
         return targetUnit.FromSI(siValue);
     }

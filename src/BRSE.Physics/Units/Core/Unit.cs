@@ -10,21 +10,21 @@ public readonly record struct Unit<TKind>
     where TKind : IQuantityKind
 {
     public string Symbol { get; }
-    public float ConversionFactor { get; }
-    public float Offset { get; }
+    public double ConversionFactor { get; }
+    public double Offset { get; }
 
     public Unit(
         string symbol,
-        float conversionFactor,
-        float offset = 0)
+        double conversionFactor,
+        double offset = 0)
     {
         if (string.IsNullOrWhiteSpace(symbol))
             throw new ArgumentException("Unit symbol cannot be empty.");
 
-        if (!float.IsFinite(conversionFactor) || conversionFactor <= 0)
+        if (!double.IsFinite(conversionFactor) || conversionFactor <= 0)
             throw new ArgumentOutOfRangeException(nameof(conversionFactor));
 
-        if (!float.IsFinite(offset))
+        if (!double.IsFinite(offset))
             throw new ArgumentOutOfRangeException(nameof(offset));
 
         Symbol = symbol;
@@ -32,9 +32,9 @@ public readonly record struct Unit<TKind>
         Offset = offset;
     }
 
-    public float ToSI(float value) =>
+    public double ToSI(double value) =>
         value * ConversionFactor + Offset;
 
-    public float FromSI(float value) =>
+    public double FromSI(double value) =>
         (value - Offset) / ConversionFactor;
 }

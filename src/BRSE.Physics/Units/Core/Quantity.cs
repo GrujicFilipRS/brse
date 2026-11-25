@@ -11,28 +11,28 @@ public readonly record struct Quantity<TKind>
     where TKind : IQuantityKind
 {
     // Always stored in SI base units.
-    public float SIValue { get; }
+    public double SIValue { get; }
 
     // Preferred display unit.
     public Unit<TKind> Unit { get; }
 
     // Value expressed in the selected unit.
-    public float Value => Unit.FromSI(SIValue);
+    public double Value => Unit.FromSI(SIValue);
 
-    public Quantity(float value, Unit<TKind> unit)
+    public Quantity(double value, Unit<TKind> unit)
     {
         Unit = unit;
         SIValue = unit.ToSI(value);
     }
 
-    private Quantity(float siValue, Unit<TKind> unit, bool isSI)
+    private Quantity(double siValue, Unit<TKind> unit, bool isSI)
     {
         SIValue = siValue;
         Unit = unit;
     }
 
     public static Quantity<TKind> FromSI(
-        float siValue,
+        double siValue,
         Unit<TKind> displayUnit)
     {
         return new Quantity<TKind>(
@@ -69,7 +69,7 @@ public readonly record struct Quantity<TKind>
 
     public static Quantity<TKind> operator *(
         Quantity<TKind> a,
-        float scalar)
+        double scalar)
     {
         return FromSI(
             a.SIValue * scalar,
@@ -78,7 +78,7 @@ public readonly record struct Quantity<TKind>
     }
 
     public static Quantity<TKind> operator *(
-        float scalar,
+        double scalar,
         Quantity<TKind> a)
     {
         return a * scalar;
@@ -86,7 +86,7 @@ public readonly record struct Quantity<TKind>
 
     public static Quantity<TKind> operator /(
         Quantity<TKind> a,
-        float scalar)
+        double scalar)
     {
         return FromSI(
             a.SIValue / scalar,

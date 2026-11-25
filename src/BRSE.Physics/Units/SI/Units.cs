@@ -17,38 +17,38 @@ public static class Units
         new("km", 1000);
 
     public static readonly Unit<Length> Centimeter =
-        new("cm", 0.01f);
+        new("cm", 0.01d);
 
     public static readonly Unit<Length> Millimeter =
-        new("mm", 0.001f);
+        new("mm", 0.001d);
 
     // Mass
     public static readonly Unit<Mass> Kilogram =
         new("kg", 1);
 
     public static readonly Unit<Mass> Gram =
-        new("g", 0.001f);
+        new("g", 0.001d);
 
     // Time
     public static readonly Unit<Time> Second =
         new("s", 1);
 
     public static readonly Unit<Time> Millisecond =
-        new("ms", 0.001f);
+        new("ms", 0.001d);
 
     // Temperature
     public static readonly Unit<Temperature> Kelvin =
         new("K", 1);
 
     public static readonly Unit<Temperature> Celsius =
-        new("°C", 1, 273.15f);
+        new("°C", 1, 273.15d);
 
     // Velocity
     public static readonly Unit<Velocity> MetersPerSecond =
         new("m/s", 1);
 
     public static readonly Unit<Velocity> KilometersPerHour =
-        new("km/h", 1f / 3.6f);
+        new("km/h", 1d / 3.6d);
 
     // Acceleration
     public static readonly Unit<Acceleration> MetersPerSecondSquared =

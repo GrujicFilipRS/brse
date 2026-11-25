@@ -2,28 +2,28 @@ namespace BRSE.Core.Structures;
 
 public struct Matrix4x4
 {
-    public float M11;
-    public float M12;
-    public float M13;
-    public float M14;
-    public float M21;
-    public float M22;
-    public float M23;
-    public float M24;
-    public float M31;
-    public float M32;
-    public float M33;
-    public float M34;
-    public float M41;
-    public float M42;
-    public float M43;
-    public float M44;
+    public double M11;
+    public double M12;
+    public double M13;
+    public double M14;
+    public double M21;
+    public double M22;
+    public double M23;
+    public double M24;
+    public double M31;
+    public double M32;
+    public double M33;
+    public double M34;
+    public double M41;
+    public double M42;
+    public double M43;
+    public double M44;
 
     public Matrix4x4(
-        float m11, float m12, float m13, float m14,
-        float m21, float m22, float m23, float m24,
-        float m31, float m32, float m33, float m34,
-        float m41, float m42, float m43, float m44)
+        double m11, double m12, double m13, double m14,
+        double m21, double m22, double m23, double m24,
+        double m31, double m32, double m33, double m34,
+        double m41, double m42, double m43, double m44)
     {
         M11 = m11;
         M12 = m12;
@@ -49,10 +49,10 @@ public struct Matrix4x4
     }
 
     public static Matrix4x4 Identity => new(
-        1f, 0f, 0f, 0f,
-        0f, 1f, 0f, 0f,
-        0f, 0f, 1f, 0f,
-        0f, 0f, 0f, 1f);
+        1d, 0d, 0d, 0d,
+        0d, 1d, 0d, 0d,
+        0d, 0d, 1d, 0d,
+        0d, 0d, 0d, 1d);
 
     public static Matrix4x4 operator *(Matrix4x4 a, Matrix4x4 b)
     {
@@ -127,9 +127,9 @@ public struct Matrix4x4
         return Transpose();
     }
 
-    private float[,] ToArray()
+    private double[,] ToArray()
     {
-        return new float[,]
+        return new double[,]
         {
             { M11, M12, M13, M14 },
             { M21, M22, M23, M24 },
@@ -138,7 +138,7 @@ public struct Matrix4x4
         };
     }
 
-    private static Matrix4x4 FromArray(float[,] values)
+    private static Matrix4x4 FromArray(double[,] values)
     {
         return new Matrix4x4(
             values[0, 0], values[0, 1], values[0, 2], values[0, 3],
@@ -147,14 +147,14 @@ public struct Matrix4x4
             values[3, 0], values[3, 1], values[3, 2], values[3, 3]);
     }
 
-    public float Determinant()
+    public double Determinant()
     {
-        float[,] a = ToArray();
-        float determinant = 0f;
+        double[,] a = ToArray();
+        double determinant = 0d;
 
         for (int column = 0; column < 4; column++)
         {
-            float[,] minor = new float[3, 3];
+            double[,] minor = new double[3, 3];
             for (int row = 1; row < 4; row++)
             {
                 int minorColumn = 0;
@@ -169,11 +169,11 @@ public struct Matrix4x4
                 }
             }
 
-            float cofactor =
+            double cofactor =
                 minor[0, 0] * (minor[1, 1] * minor[2, 2] - minor[1, 2] * minor[2, 1])
                 - minor[0, 1] * (minor[1, 0] * minor[2, 2] - minor[1, 2] * minor[2, 0])
                 + minor[0, 2] * (minor[1, 0] * minor[2, 1] - minor[1, 1] * minor[2, 0]);
-            determinant += (column % 2 == 0 ? 1f : -1f) * a[0, column] * cofactor;
+            determinant += (column % 2 == 0 ? 1d : -1d) * a[0, column] * cofactor;
         }
 
         return determinant;
@@ -181,8 +181,8 @@ public struct Matrix4x4
 
     public Matrix4x4 Inverse()
     {
-        float[,] augmented = new float[4, 8];
-        float[,] source = ToArray();
+        double[,] augmented = new double[4, 8];
+        double[,] source = ToArray();
 
         for (int row = 0; row < 4; row++)
         {
@@ -190,16 +190,16 @@ public struct Matrix4x4
             {
                 augmented[row, column] = source[row, column];
             }
-            augmented[row, row + 4] = 1f;
+            augmented[row, row + 4] = 1d;
         }
 
         for (int column = 0; column < 4; column++)
         {
             int pivotRow = column;
-            float pivotMagnitude = MathF.Abs(augmented[column, column]);
+            double pivotMagnitude = Math.Abs(augmented[column, column]);
             for (int row = column + 1; row < 4; row++)
             {
-                float candidateMagnitude = MathF.Abs(augmented[row, column]);
+                double candidateMagnitude = Math.Abs(augmented[row, column]);
                 if (candidateMagnitude > pivotMagnitude)
                 {
                     pivotMagnitude = candidateMagnitude;
@@ -207,7 +207,7 @@ public struct Matrix4x4
                 }
             }
 
-            if (pivotMagnitude < 1e-6f)
+            if (pivotMagnitude < 1e-6d)
             {
                 throw new InvalidOperationException("Matrix is singular and cannot be inverted.");
             }
@@ -221,7 +221,7 @@ public struct Matrix4x4
                 }
             }
 
-            float pivot = augmented[column, column];
+            double pivot = augmented[column, column];
             for (int item = 0; item < 8; item++)
             {
                 augmented[column, item] /= pivot;
@@ -234,7 +234,7 @@ public struct Matrix4x4
                     continue;
                 }
 
-                float factor = augmented[row, column];
+                double factor = augmented[row, column];
                 for (int item = 0; item < 8; item++)
                 {
                     augmented[row, item] -= factor * augmented[column, item];
@@ -242,7 +242,7 @@ public struct Matrix4x4
             }
         }
 
-        float[,] inverse = new float[4, 4];
+        double[,] inverse = new double[4, 4];
         for (int row = 0; row < 4; row++)
         {
             for (int column = 0; column < 4; column++)

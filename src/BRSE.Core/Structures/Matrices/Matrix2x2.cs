@@ -2,12 +2,12 @@ namespace BRSE.Core.Structures;
 
 public struct Matrix2x2
 {
-    public float M11;
-    public float M12;
-    public float M21;
-    public float M22;
+    public double M11;
+    public double M12;
+    public double M21;
+    public double M22;
 
-    public Matrix2x2(float m11, float m12, float m21, float m22)
+    public Matrix2x2(double m11, double m12, double m21, double m22)
     {
         M11 = m11;
         M12 = m12;
@@ -20,7 +20,7 @@ public struct Matrix2x2
         return $"Matrix2x2({M11}, {M12}, {M21}, {M22})";
     }
 
-    public static Matrix2x2 Identity => new(1f, 0f, 0f, 1f);
+    public static Matrix2x2 Identity => new(1d, 0d, 0d, 1d);
 
     public static Matrix2x2 operator *(Matrix2x2 a, Matrix2x2 b)
     {
@@ -75,20 +75,20 @@ public struct Matrix2x2
         return Transpose();
     }
 
-    public float Determinant()
+    public double Determinant()
     {
         return M11 * M22 - M12 * M21;
     }
 
     public Matrix2x2 Inverse()
     {
-        float determinant = Determinant();
-        if (MathF.Abs(determinant) < 1e-6f)
+        double determinant = Determinant();
+        if (Math.Abs(determinant) < 1e-6d)
         {
             throw new InvalidOperationException("Matrix is singular and cannot be inverted.");
         }
 
-        float inverseDeterminant = 1f / determinant;
+        double inverseDeterminant = 1d / determinant;
         return new Matrix2x2(
             M22 * inverseDeterminant,
             -M12 * inverseDeterminant,

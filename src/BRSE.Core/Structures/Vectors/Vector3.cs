@@ -2,11 +2,11 @@ namespace BRSE.Core.Structures;
 
 public struct Vector3
 {
-    public float X;
-    public float Y;
-    public float Z;
+    public double X;
+    public double Y;
+    public double Z;
 
-    public Vector3(float x, float y, float z)
+    public Vector3(double x, double y, double z)
     {
         X = x;
         Y = y;
@@ -33,27 +33,27 @@ public struct Vector3
         return new Vector3(-vector.X, -vector.Y, -vector.Z);
     }
 
-    public static Vector3 operator *(Vector3 a, float scalar)
+    public static Vector3 operator *(Vector3 a, double scalar)
     {
         return new Vector3(a.X * scalar, a.Y * scalar, a.Z * scalar);
     }
 
-    public static Vector3 operator *(float scalar, Vector3 vector)
+    public static Vector3 operator *(double scalar, Vector3 vector)
     {
         return vector * scalar;
     }
 
-    public static Vector3 operator /(Vector3 a, float scalar)
+    public static Vector3 operator /(Vector3 a, double scalar)
     {
         return new Vector3(a.X / scalar, a.Y / scalar, a.Z / scalar);
     }
 
-    public float Dot(Vector3 other)
+    public double Dot(Vector3 other)
     {
         return X * other.X + Y * other.Y + Z * other.Z;
     }
 
-    public static float Dot(Vector3 a, Vector3 b)
+    public static double Dot(Vector3 a, Vector3 b)
     {
         return a.Dot(b);
     }
@@ -71,29 +71,29 @@ public struct Vector3
             a.X * b.Y - a.Y * b.X);
     }
 
-    public float Magnitude()
+    public double Magnitude()
     {
-        return MathF.Sqrt(SquaredMagnitude());
+        return Math.Sqrt(SquaredMagnitude());
     }
 
-    public float SquaredMagnitude()
+    public double SquaredMagnitude()
     {
         return X * X + Y * Y + Z * Z;
     }
 
-    public float SqrMagnitude()
+    public double SqrMagnitude()
     {
         return SquaredMagnitude();
     }
 
     public Vector3 Normalize()
     {
-        float magnitude = Magnitude();
-        if (magnitude == 0f)
+        double magnitude = Magnitude();
+        if (magnitude == 0d)
         {
-            X = 0f;
-            Y = 0f;
-            Z = 0f;
+            X = 0d;
+            Y = 0d;
+            Z = 0d;
             return this;
         }
 
@@ -113,8 +113,8 @@ public struct Vector3
 
     public static Vector3 Projection(Vector3 vector, Vector3 onNormal)
     {
-        float squaredMagnitude = onNormal.SquaredMagnitude();
-        return squaredMagnitude == 0f
+        double squaredMagnitude = onNormal.SquaredMagnitude();
+        return squaredMagnitude == 0d
             ? new Vector3()
             : onNormal * (Dot(vector, onNormal) / squaredMagnitude);
     }
@@ -132,10 +132,10 @@ public struct Vector3
     public static Vector3 Reflection(Vector3 vector, Vector3 normal)
     {
         Vector3 normalizedNormal = normal.Normalized();
-        float squaredMagnitude = normalizedNormal.SquaredMagnitude();
-        return squaredMagnitude == 0f
+        double squaredMagnitude = normalizedNormal.SquaredMagnitude();
+        return squaredMagnitude == 0d
             ? vector
-            : vector - 2f * Dot(vector, normalizedNormal) * normalizedNormal;
+            : vector - 2d * Dot(vector, normalizedNormal) * normalizedNormal;
     }
 
     public Vector3 Reflect(Vector3 normal)
@@ -143,34 +143,34 @@ public struct Vector3
         return Reflection(normal);
     }
 
-    public float Distance(Vector3 other)
+    public double Distance(Vector3 other)
     {
         return Distance(this, other);
     }
 
-    public static float Distance(Vector3 a, Vector3 b)
+    public static double Distance(Vector3 a, Vector3 b)
     {
         return (a - b).Magnitude();
     }
 
-    public float AngleBetween(Vector3 other)
+    public double AngleBetween(Vector3 other)
     {
         return AngleBetween(this, other);
     }
 
-    public static float AngleBetween(Vector3 a, Vector3 b)
+    public static double AngleBetween(Vector3 a, Vector3 b)
     {
-        float denominator = a.Magnitude() * b.Magnitude();
-        if (denominator == 0f)
+        double denominator = a.Magnitude() * b.Magnitude();
+        if (denominator == 0d)
         {
-            return 0f;
+            return 0d;
         }
 
-        float cosine = Math.Clamp(a.Dot(b) / denominator, -1f, 1f);
-        return MathF.Acos(cosine);
+        double cosine = Math.Clamp(a.Dot(b) / denominator, -1d, 1d);
+        return Math.Acos(cosine);
     }
 
-    public float Angle(Vector3 other)
+    public double Angle(Vector3 other)
     {
         return AngleBetween(other);
     }
