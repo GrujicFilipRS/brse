@@ -1,6 +1,6 @@
 using BRSE.Core.Coordinates;
 
-namespace BRSE.Core.Tests.Structures;
+namespace BRSE.Core.Tests.Coordinates;
 
 public class CoordinateConverterTests
 {
