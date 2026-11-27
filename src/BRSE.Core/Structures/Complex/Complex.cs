@@ -68,4 +68,37 @@ public readonly struct Complex : IEquatable<Complex>
 
     public override int GetHashCode()
         => HashCode.Combine(Real, Imaginary);
+    
+    public bool IsZero
+    => Real == 0d && Imaginary == 0d;
+
+    public bool IsReal
+        => Imaginary == 0d;
+
+    public bool IsImaginary
+        => Real == 0d;
+
+    public bool IsNaN
+        => double.IsNaN(Real) || double.IsNaN(Imaginary);
+
+    public bool IsInfinity
+        => double.IsInfinity(Real) || double.IsInfinity(Imaginary);
+
+    public double MagnitudeSquared()
+        => Real * Real + Imaginary * Imaginary;
+
+    public double Argument()
+        => Math.Atan2(Imaginary, Real);
+
+    public static Complex Zero => new(0d, 0d);
+
+    public static Complex One => new(1d, 0d);
+
+    public static Complex ImaginaryOne => new(0d, 1d);
+
+    public Complex Reciprocal()
+        => One / this;
+
+    public Complex Square()
+        => this * this;
 }
