@@ -1,6 +1,6 @@
 namespace BRSE.Core.Structures;
 
-public struct Vector4
+public struct Vector4 : IEquatable<Vector4>
 {
     public double X;
     public double Y;
@@ -48,6 +48,31 @@ public struct Vector4
     public static Vector4 operator /(Vector4 vector, double scalar)
     {
         return new Vector4(vector.X / scalar, vector.Y / scalar, vector.Z / scalar, vector.W / scalar);
+    }
+
+    public static bool operator ==(Vector4 a, Vector4 b)
+    {
+        return a.X == b.X && a.Y == b.Y && a.Z == b.Z && a.W == b.W;
+    }
+
+    public static bool operator !=(Vector4 a, Vector4 b)
+    {
+        return !(a == b);
+    }
+
+    public override bool Equals(object? obj)
+    {
+        return obj is Vector4 other && this == other;
+    }
+
+    public bool Equals(Vector4 other)
+    {
+        return this == other;
+    }
+
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(X, Y, Z, W);
     }
 
     public double Dot(Vector4 other)

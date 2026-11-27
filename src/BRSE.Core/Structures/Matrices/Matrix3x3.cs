@@ -1,6 +1,6 @@
 namespace BRSE.Core.Structures;
 
-public struct Matrix3x3
+public struct Matrix3x3 : IEquatable<Matrix3x3>
 {
     public double M11;
     public double M12;
@@ -37,6 +37,51 @@ public struct Matrix3x3
         1d, 0d, 0d,
         0d, 1d, 0d,
         0d, 0d, 1d);
+
+    public static Matrix3x3 operator +(Matrix3x3 a, Matrix3x3 b)
+    {
+        return new Matrix3x3(
+            a.M11 + b.M11, a.M12 + b.M12, a.M13 + b.M13,
+            a.M21 + b.M21, a.M22 + b.M22, a.M23 + b.M23,
+            a.M31 + b.M31, a.M32 + b.M32, a.M33 + b.M33);
+    }
+
+    public static Matrix3x3 operator -(Matrix3x3 a, Matrix3x3 b)
+    {
+        return new Matrix3x3(
+            a.M11 - b.M11, a.M12 - b.M12, a.M13 - b.M13,
+            a.M21 - b.M21, a.M22 - b.M22, a.M23 - b.M23,
+            a.M31 - b.M31, a.M32 - b.M32, a.M33 - b.M33);
+    }
+
+    public static Matrix3x3 operator -(Matrix3x3 matrix)
+    {
+        return new Matrix3x3(
+            -matrix.M11, -matrix.M12, -matrix.M13,
+            -matrix.M21, -matrix.M22, -matrix.M23,
+            -matrix.M31, -matrix.M32, -matrix.M33);
+    }
+
+    public static Matrix3x3 operator *(Matrix3x3 matrix, double scalar)
+    {
+        return new Matrix3x3(
+            matrix.M11 * scalar, matrix.M12 * scalar, matrix.M13 * scalar,
+            matrix.M21 * scalar, matrix.M22 * scalar, matrix.M23 * scalar,
+            matrix.M31 * scalar, matrix.M32 * scalar, matrix.M33 * scalar);
+    }
+
+    public static Matrix3x3 operator *(double scalar, Matrix3x3 matrix)
+    {
+        return matrix * scalar;
+    }
+
+    public static Matrix3x3 operator /(Matrix3x3 matrix, double scalar)
+    {
+        return new Matrix3x3(
+            matrix.M11 / scalar, matrix.M12 / scalar, matrix.M13 / scalar,
+            matrix.M21 / scalar, matrix.M22 / scalar, matrix.M23 / scalar,
+            matrix.M31 / scalar, matrix.M32 / scalar, matrix.M33 / scalar);
+    }
 
     public static Matrix3x3 operator *(Matrix3x3 a, Matrix3x3 b)
     {
@@ -86,6 +131,38 @@ public struct Matrix3x3
     public static Vector3 Multiply(Matrix3x3 matrix, Vector3 vector)
     {
         return matrix * vector;
+    }
+
+    public static bool operator ==(Matrix3x3 a, Matrix3x3 b)
+    {
+        return
+            a.M11 == b.M11 && a.M12 == b.M12 && a.M13 == b.M13 &&
+            a.M21 == b.M21 && a.M22 == b.M22 && a.M23 == b.M23 &&
+            a.M31 == b.M31 && a.M32 == b.M32 && a.M33 == b.M33;
+    }
+
+    public static bool operator !=(Matrix3x3 a, Matrix3x3 b)
+    {
+        return !(a == b);
+    }
+
+    public override bool Equals(object? obj)
+    {
+        return obj is Matrix3x3 other && this == other;
+    }
+
+    public bool Equals(Matrix3x3 other)
+    {
+        return this == other;
+    }
+
+    public override int GetHashCode()
+    {
+        HashCode hash = new();
+        hash.Add(M11); hash.Add(M12); hash.Add(M13);
+        hash.Add(M21); hash.Add(M22); hash.Add(M23);
+        hash.Add(M31); hash.Add(M32); hash.Add(M33);
+        return hash.ToHashCode();
     }
 
     public Matrix3x3 Transpose()

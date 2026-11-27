@@ -1,6 +1,6 @@
 namespace BRSE.Core.Structures;
 
-public struct Matrix2x2
+public struct Matrix2x2 : IEquatable<Matrix2x2>
 {
     public double M11;
     public double M12;
@@ -21,6 +21,44 @@ public struct Matrix2x2
     }
 
     public static Matrix2x2 Identity => new(1d, 0d, 0d, 1d);
+
+    public static Matrix2x2 operator +(Matrix2x2 a, Matrix2x2 b)
+    {
+        return new Matrix2x2(
+            a.M11 + b.M11, a.M12 + b.M12,
+            a.M21 + b.M21, a.M22 + b.M22);
+    }
+
+    public static Matrix2x2 operator -(Matrix2x2 a, Matrix2x2 b)
+    {
+        return new Matrix2x2(
+            a.M11 - b.M11, a.M12 - b.M12,
+            a.M21 - b.M21, a.M22 - b.M22);
+    }
+
+    public static Matrix2x2 operator -(Matrix2x2 matrix)
+    {
+        return new Matrix2x2(-matrix.M11, -matrix.M12, -matrix.M21, -matrix.M22);
+    }
+
+    public static Matrix2x2 operator *(Matrix2x2 matrix, double scalar)
+    {
+        return new Matrix2x2(
+            matrix.M11 * scalar, matrix.M12 * scalar,
+            matrix.M21 * scalar, matrix.M22 * scalar);
+    }
+
+    public static Matrix2x2 operator *(double scalar, Matrix2x2 matrix)
+    {
+        return matrix * scalar;
+    }
+
+    public static Matrix2x2 operator /(Matrix2x2 matrix, double scalar)
+    {
+        return new Matrix2x2(
+            matrix.M11 / scalar, matrix.M12 / scalar,
+            matrix.M21 / scalar, matrix.M22 / scalar);
+    }
 
     public static Matrix2x2 operator *(Matrix2x2 a, Matrix2x2 b)
     {
@@ -63,6 +101,33 @@ public struct Matrix2x2
     public static Vector2 Multiply(Matrix2x2 matrix, Vector2 vector)
     {
         return matrix * vector;
+    }
+
+    public static bool operator ==(Matrix2x2 a, Matrix2x2 b)
+    {
+        return
+            a.M11 == b.M11 && a.M12 == b.M12 &&
+            a.M21 == b.M21 && a.M22 == b.M22;
+    }
+
+    public static bool operator !=(Matrix2x2 a, Matrix2x2 b)
+    {
+        return !(a == b);
+    }
+
+    public override bool Equals(object? obj)
+    {
+        return obj is Matrix2x2 other && this == other;
+    }
+
+    public bool Equals(Matrix2x2 other)
+    {
+        return this == other;
+    }
+
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(M11, M12, M21, M22);
     }
 
     public Matrix2x2 Transpose()

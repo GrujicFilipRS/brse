@@ -50,6 +50,11 @@ public class EulerAnglesTests
         Assert.Equal(0.4d, scaledLeft.Yaw, 5);
         Assert.Equal(0.6d, scaledLeft.Roll, 5);
         Assert.Equal(scaledLeft, scaledRight);
+
+        EulerAngles divided = a / 2d;
+        Assert.Equal(0.05d, divided.Pitch, 5);
+        Assert.Equal(0.1d, divided.Yaw, 5);
+        Assert.Equal(0.15d, divided.Roll, 5);
     }
 
     [Fact]

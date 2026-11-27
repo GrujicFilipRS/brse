@@ -1,6 +1,6 @@
 namespace BRSE.Core.Structures;
 
-public struct Quaternion
+public struct Quaternion : IEquatable<Quaternion>
 {
     public double X;
     public double Y;
@@ -79,6 +79,11 @@ public struct Quaternion
             quaternion.Y / scalar,
             quaternion.Z / scalar,
             quaternion.W / scalar);
+    }
+
+    public static Quaternion operator /(Quaternion a, Quaternion b)
+    {
+        return a * b.Inverse();
     }
 
     public static Quaternion Add(Quaternion a, Quaternion b)

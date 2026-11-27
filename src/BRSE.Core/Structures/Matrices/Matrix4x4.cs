@@ -1,6 +1,6 @@
 namespace BRSE.Core.Structures;
 
-public struct Matrix4x4
+public struct Matrix4x4 : IEquatable<Matrix4x4>
 {
     public double M11;
     public double M12;
@@ -53,6 +53,56 @@ public struct Matrix4x4
         0d, 1d, 0d, 0d,
         0d, 0d, 1d, 0d,
         0d, 0d, 0d, 1d);
+
+    public static Matrix4x4 operator +(Matrix4x4 a, Matrix4x4 b)
+    {
+        return new Matrix4x4(
+            a.M11 + b.M11, a.M12 + b.M12, a.M13 + b.M13, a.M14 + b.M14,
+            a.M21 + b.M21, a.M22 + b.M22, a.M23 + b.M23, a.M24 + b.M24,
+            a.M31 + b.M31, a.M32 + b.M32, a.M33 + b.M33, a.M34 + b.M34,
+            a.M41 + b.M41, a.M42 + b.M42, a.M43 + b.M43, a.M44 + b.M44);
+    }
+
+    public static Matrix4x4 operator -(Matrix4x4 a, Matrix4x4 b)
+    {
+        return new Matrix4x4(
+            a.M11 - b.M11, a.M12 - b.M12, a.M13 - b.M13, a.M14 - b.M14,
+            a.M21 - b.M21, a.M22 - b.M22, a.M23 - b.M23, a.M24 - b.M24,
+            a.M31 - b.M31, a.M32 - b.M32, a.M33 - b.M33, a.M34 - b.M34,
+            a.M41 - b.M41, a.M42 - b.M42, a.M43 - b.M43, a.M44 - b.M44);
+    }
+
+    public static Matrix4x4 operator -(Matrix4x4 matrix)
+    {
+        return new Matrix4x4(
+            -matrix.M11, -matrix.M12, -matrix.M13, -matrix.M14,
+            -matrix.M21, -matrix.M22, -matrix.M23, -matrix.M24,
+            -matrix.M31, -matrix.M32, -matrix.M33, -matrix.M34,
+            -matrix.M41, -matrix.M42, -matrix.M43, -matrix.M44);
+    }
+
+    public static Matrix4x4 operator *(Matrix4x4 matrix, double scalar)
+    {
+        return new Matrix4x4(
+            matrix.M11 * scalar, matrix.M12 * scalar, matrix.M13 * scalar, matrix.M14 * scalar,
+            matrix.M21 * scalar, matrix.M22 * scalar, matrix.M23 * scalar, matrix.M24 * scalar,
+            matrix.M31 * scalar, matrix.M32 * scalar, matrix.M33 * scalar, matrix.M34 * scalar,
+            matrix.M41 * scalar, matrix.M42 * scalar, matrix.M43 * scalar, matrix.M44 * scalar);
+    }
+
+    public static Matrix4x4 operator *(double scalar, Matrix4x4 matrix)
+    {
+        return matrix * scalar;
+    }
+
+    public static Matrix4x4 operator /(Matrix4x4 matrix, double scalar)
+    {
+        return new Matrix4x4(
+            matrix.M11 / scalar, matrix.M12 / scalar, matrix.M13 / scalar, matrix.M14 / scalar,
+            matrix.M21 / scalar, matrix.M22 / scalar, matrix.M23 / scalar, matrix.M24 / scalar,
+            matrix.M31 / scalar, matrix.M32 / scalar, matrix.M33 / scalar, matrix.M34 / scalar,
+            matrix.M41 / scalar, matrix.M42 / scalar, matrix.M43 / scalar, matrix.M44 / scalar);
+    }
 
     public static Matrix4x4 operator *(Matrix4x4 a, Matrix4x4 b)
     {
@@ -111,6 +161,40 @@ public struct Matrix4x4
     public static Vector4 Multiply(Matrix4x4 matrix, Vector4 vector)
     {
         return matrix * vector;
+    }
+
+    public static bool operator ==(Matrix4x4 a, Matrix4x4 b)
+    {
+        return
+            a.M11 == b.M11 && a.M12 == b.M12 && a.M13 == b.M13 && a.M14 == b.M14 &&
+            a.M21 == b.M21 && a.M22 == b.M22 && a.M23 == b.M23 && a.M24 == b.M24 &&
+            a.M31 == b.M31 && a.M32 == b.M32 && a.M33 == b.M33 && a.M34 == b.M34 &&
+            a.M41 == b.M41 && a.M42 == b.M42 && a.M43 == b.M43 && a.M44 == b.M44;
+    }
+
+    public static bool operator !=(Matrix4x4 a, Matrix4x4 b)
+    {
+        return !(a == b);
+    }
+
+    public override bool Equals(object? obj)
+    {
+        return obj is Matrix4x4 other && this == other;
+    }
+
+    public bool Equals(Matrix4x4 other)
+    {
+        return this == other;
+    }
+
+    public override int GetHashCode()
+    {
+        HashCode hash = new();
+        hash.Add(M11); hash.Add(M12); hash.Add(M13); hash.Add(M14);
+        hash.Add(M21); hash.Add(M22); hash.Add(M23); hash.Add(M24);
+        hash.Add(M31); hash.Add(M32); hash.Add(M33); hash.Add(M34);
+        hash.Add(M41); hash.Add(M42); hash.Add(M43); hash.Add(M44);
+        return hash.ToHashCode();
     }
 
     public Matrix4x4 Transpose()

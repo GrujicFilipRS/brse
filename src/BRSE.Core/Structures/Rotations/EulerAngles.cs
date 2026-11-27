@@ -1,6 +1,6 @@
 namespace BRSE.Core.Structures;
 
-public struct EulerAngles
+public struct EulerAngles : IEquatable<EulerAngles>
 {
     public double Pitch;
     public double Yaw;
@@ -52,6 +52,14 @@ public struct EulerAngles
     public static EulerAngles operator *(double scalar, EulerAngles angles)
     {
         return angles * scalar;
+    }
+
+    public static EulerAngles operator /(EulerAngles angles, double scalar)
+    {
+        return new EulerAngles(
+            angles.Pitch / scalar,
+            angles.Yaw / scalar,
+            angles.Roll / scalar);
     }
 
     public static bool operator ==(EulerAngles a, EulerAngles b)

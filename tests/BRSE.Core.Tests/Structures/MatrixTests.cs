@@ -89,6 +89,22 @@ public class MatrixTests
             0d, 0d, 0d, 1d).Inverse());
     }
 
+    [Fact]
+    public void Matrices_support_addition_subtraction_scaling_and_equality()
+    {
+        Matrix2x2 a = new(1d, 2d, 3d, 4d);
+        Matrix2x2 b = new(4d, 3d, 2d, 1d);
+
+        AssertMatrix2(a + b, 5d, 5d, 5d, 5d);
+        AssertMatrix2(a - b, -3d, -1d, 1d, 3d);
+        AssertMatrix2(a * 2d, 2d, 4d, 6d, 8d);
+        AssertMatrix2(2d * a, 2d, 4d, 6d, 8d);
+        AssertMatrix2(a / 2d, 0.5d, 1d, 1.5d, 2d);
+        Assert.True(a == new Matrix2x2(1d, 2d, 3d, 4d));
+        Assert.True(a != b);
+        Assert.True(a.Equals((object)new Matrix2x2(1d, 2d, 3d, 4d)));
+    }
+
     private static void AssertMatrix2(Matrix2x2 actual, double m11, double m12, double m21, double m22)
     {
         Assert.Equal(m11, actual.M11, 5);

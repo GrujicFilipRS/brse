@@ -83,6 +83,15 @@ public class VectorTests
         Assert.Equal(0d, Vector4.AngleBetween(new(0d, 0d, 0d, 0d), new(1d, 0d, 0d, 0d)), 5);
     }
 
+    [Fact]
+    public void Vectors_support_equality_operators()
+    {
+        Assert.True(new Vector2(1d, 2d) == new Vector2(1d, 2d));
+        Assert.True(new Vector2(1d, 2d) != new Vector2(1d, 3d));
+        Assert.True(new Vector3(1d, 2d, 3d).Equals(new Vector3(1d, 2d, 3d)));
+        Assert.True(new Vector4(1d, 2d, 3d, 4d) == new Vector4(1d, 2d, 3d, 4d));
+    }
+
     private static void AssertVector2(Vector2 actual, double x, double y)
     {
         Assert.Equal(x, actual.X, 5);
