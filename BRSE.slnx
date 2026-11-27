@@ -1,10 +1,12 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/BRSE.Core/BRSE.Core.csproj" />
+    <Project Path="src/BRSE.Numerics/BRSE.Numerics.csproj" />
     <Project Path="src/BRSE.Physics/BRSE.Physics.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/BRSE.Core.Tests/BRSE.Core.Tests.csproj" />
+    <Project Path="tests/BRSE.Numerics.Tests/BRSE.Numerics.Tests.csproj" />
     <Project Path="tests/BRSE.Physics.Tests/BRSE.Physics.Tests.csproj" />
   </Folder>
 </Solution>
