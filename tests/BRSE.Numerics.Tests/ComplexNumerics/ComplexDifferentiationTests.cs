@@ -15,14 +15,14 @@ public class ComplexDifferentiationTests
             new Complex(-1d, 4d)
         ];
 
-        Complex result = ComplexDifferentiation.Derivative(coefficients, new Complex(1d, 2d));
+        Complex result = ComplexDifferentiation.PolynomialDerivative(coefficients, new Complex(1d, 2d));
 
         Assert.Equal(-15d, result.Real, 12);
         Assert.Equal(2d, result.Imaginary, 12);
     }
 
     [Fact]
-    public void Derivative_returns_linear_coefficient_at_zero()
+    public void PolynomialDerivative_returns_linear_coefficient_at_zero()
     {
         Complex[] coefficients =
         [
@@ -31,7 +31,7 @@ public class ComplexDifferentiationTests
             new Complex(6d, 1d)
         ];
 
-        Complex result = ComplexDifferentiation.Derivative(coefficients, Complex.Zero);
+        Complex result = ComplexDifferentiation.PolynomialDerivative(coefficients, Complex.Zero);
 
         Assert.Equal(2d, result.Real, 12);
         Assert.Equal(-5d, result.Imaginary, 12);
@@ -40,15 +40,15 @@ public class ComplexDifferentiationTests
     [Theory]
     [InlineData(0)]
     [InlineData(1)]
-    public void Derivative_throws_when_fewer_than_two_coefficients_are_provided(int coefficientCount)
+    public void PolynomialDerivative_throws_when_fewer_than_two_coefficients_are_provided(int coefficientCount)
     {
         Assert.Throws<ArgumentException>(() =>
-            ComplexDifferentiation.Derivative(new Complex[coefficientCount], Complex.Zero));
+            ComplexDifferentiation.PolynomialDerivative(new Complex[coefficientCount], Complex.Zero));
     }
 
     [Fact]
-    public void Derivative_throws_when_coefficients_are_null()
+    public void PolynomialDerivative_throws_when_coefficients_are_null()
     {
-        Assert.Throws<ArgumentException>(() => ComplexDifferentiation.Derivative(null!, Complex.Zero));
+        Assert.Throws<ArgumentException>(() => ComplexDifferentiation.PolynomialDerivative(null!, Complex.Zero));
     }
 }

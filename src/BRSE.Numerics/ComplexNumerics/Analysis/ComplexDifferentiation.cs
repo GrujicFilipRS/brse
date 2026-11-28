@@ -4,7 +4,7 @@ namespace BRSE.Numerics.ComplexNumerics;
 
 public static class ComplexDifferentiation
 {
-    public static Complex Derivative(Complex[] coefficients, Complex x)
+    public static Complex PolynomialDerivative(Complex[] coefficients, Complex x)
     {
         if (coefficients == null || coefficients.Length < 2)
         {
