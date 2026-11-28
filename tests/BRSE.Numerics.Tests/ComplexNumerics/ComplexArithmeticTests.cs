@@ -92,4 +92,65 @@ public class ComplexArithmeticTests
 
         Assert.InRange(result, expected - Math.Abs(expected) * 1e-12, expected + Math.Abs(expected) * 1e-12);
     }
+
+    [Theory]
+    [InlineData(2d, 0d, 3d, 0d, 8d, 0d)]
+    [InlineData(3d, 4d, 0.5d, 0d, 2d, 1d)]
+    [InlineData(-1d, 0d, 0.5d, 0d, 0d, 1d)]
+    public void Pow_returns_expected_principal_complex_power(
+        double valueReal,
+        double valueImaginary,
+        double exponentReal,
+        double exponentImaginary,
+        double expectedReal,
+        double expectedImaginary)
+    {
+        Complex result = ComplexArithmetic.Pow(
+            new Complex(valueReal, valueImaginary),
+            new Complex(exponentReal, exponentImaginary));
+
+        Assert.Equal(expectedReal, result.Real, 12);
+        Assert.Equal(expectedImaginary, result.Imaginary, 12);
+    }
+
+    [Fact]
+    public void Pow_supports_complex_exponents()
+    {
+        Complex result = ComplexArithmetic.Pow(new Complex(2d, 0d), new Complex(1d, 1d));
+        double expectedMagnitude = 2d;
+        double expectedPhase = Math.Log(2d);
+
+        double expectedReal = expectedMagnitude * Math.Cos(expectedPhase);
+        double expectedImaginary = expectedMagnitude * Math.Sin(expectedPhase);
+        Assert.InRange(result.Real, expectedReal * (1d - 1e-12), expectedReal * (1d + 1e-12));
+        Assert.InRange(result.Imaginary, expectedImaginary * (1d - 1e-12), expectedImaginary * (1d + 1e-12));
+    }
+
+    [Fact]
+    public void Pow_avoids_magnitude_overflow_for_large_values()
+    {
+        Complex result = ComplexArithmetic.Pow(new Complex(1e308, 1e308), new Complex(0.5d, 0d));
+        double expectedMagnitude = Math.Sqrt(Math.Sqrt(2d) * 1e308);
+        double expectedPhase = Math.PI / 8d;
+
+        double expectedReal = expectedMagnitude * Math.Cos(expectedPhase);
+        double expectedImaginary = expectedMagnitude * Math.Sin(expectedPhase);
+        Assert.InRange(result.Real, expectedReal * (1d - 1e-12), expectedReal * (1d + 1e-12));
+        Assert.InRange(result.Imaginary, expectedImaginary * (1d - 1e-12), expectedImaginary * (1d + 1e-12));
+    }
+
+    [Fact]
+    public void Pow_returns_zero_for_zero_base_and_nonzero_exponent()
+    {
+        Complex result = ComplexArithmetic.Pow(Complex.Zero, new Complex(2d, 1d));
+
+        Assert.Equal(0d, result.Real);
+        Assert.Equal(0d, result.Imaginary);
+    }
+
+    [Fact]
+    public void Pow_throws_for_zero_to_the_zero_power()
+    {
+        Assert.Throws<ArgumentException>(() => ComplexArithmetic.Pow(Complex.Zero, Complex.Zero));
+    }
 }

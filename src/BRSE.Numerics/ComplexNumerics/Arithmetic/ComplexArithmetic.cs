@@ -88,4 +88,25 @@ public static class ComplexArithmetic
 
         return scale * Math.Sqrt(scaledReal * scaledReal + scaledImag * scaledImag);
     }
+
+    public static Complex Pow(Complex value, Complex exponent)
+    {
+        if (value.IsZero)
+        {
+            if (exponent.IsZero)
+            {
+                throw new ArgumentException("0^0 is undefined.");
+            }
+            return Complex.Zero;
+        }
+
+        double magnitude = StableMagnitude(value);
+        double phase = Math.Atan2(value.Imaginary, value.Real);
+
+        double logMagnitude = Math.Log(magnitude);
+        double newMagnitude = Math.Exp(logMagnitude * exponent.Real - phase * exponent.Imaginary);
+        double newPhase = phase * exponent.Real + logMagnitude * exponent.Imaginary;
+
+        return new Complex(newMagnitude * Math.Cos(newPhase), newMagnitude * Math.Sin(newPhase));
+    }
 }
