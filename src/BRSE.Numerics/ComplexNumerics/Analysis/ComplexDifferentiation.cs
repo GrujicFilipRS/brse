@@ -21,4 +21,35 @@ public static class ComplexDifferentiation
         }
         return result;
     }
+
+    public enum DifferentiationMethod
+    {
+        Forward,
+        Backward,
+        Central
+    }
+
+    public static Complex Derivative(
+        Func<Complex, Complex> function,
+        Complex point,
+        double step = 1e-6,
+        DifferentiationMethod method = DifferentiationMethod.Central
+    )
+    {
+        Complex h = new (step, 0);
+
+        return method switch
+        {
+            DifferentiationMethod.Forward =>
+                (function(point + h) - function(point)) / step,
+
+            DifferentiationMethod.Backward =>
+                (function(point) - function(point - h)) / step,
+
+            DifferentiationMethod.Central =>
+                (function(point + h) - function(point - h)) / (2 * step),
+
+            _ => throw new ArgumentOutOfRangeException(nameof(method))
+        };
+    }
 }

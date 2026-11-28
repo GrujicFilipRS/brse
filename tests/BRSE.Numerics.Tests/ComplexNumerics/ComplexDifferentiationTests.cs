@@ -51,4 +51,50 @@ public class ComplexDifferentiationTests
     {
         Assert.Throws<ArgumentException>(() => ComplexDifferentiation.PolynomialDerivative(null!, Complex.Zero));
     }
+
+    [Theory]
+    [InlineData(ComplexDifferentiation.DifferentiationMethod.Forward, 0.01d)]
+    [InlineData(ComplexDifferentiation.DifferentiationMethod.Backward, -0.01d)]
+    [InlineData(ComplexDifferentiation.DifferentiationMethod.Central, 0d)]
+    public void Derivative_returns_expected_result_for_each_method(
+        ComplexDifferentiation.DifferentiationMethod method,
+        double realOffset)
+    {
+        Complex point = new(1.5d, -0.75d);
+        const double step = 0.01d;
+
+        Complex result = ComplexDifferentiation.Derivative(
+            value => value * value,
+            point,
+            step,
+            method);
+
+        AssertComplexEqual(2d * point.Real + realOffset, 2d * point.Imaginary, result, 10);
+    }
+
+    [Fact]
+    public void Derivative_uses_central_method_by_default()
+    {
+        Complex point = new(1.5d, -0.75d);
+
+        Complex result = ComplexDifferentiation.Derivative(value => value * value, point);
+
+        AssertComplexEqual(2d * point.Real, 2d * point.Imaginary, result, 8);
+    }
+
+    [Fact]
+    public void Derivative_throws_for_unsupported_method()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            ComplexDifferentiation.Derivative(
+                value => value,
+                Complex.Zero,
+                method: (ComplexDifferentiation.DifferentiationMethod)int.MaxValue));
+    }
+
+    private static void AssertComplexEqual(double expectedReal, double expectedImaginary, Complex actual, int decimalPlaces)
+    {
+        Assert.Equal(expectedReal, actual.Real, decimalPlaces);
+        Assert.Equal(expectedImaginary, actual.Imaginary, decimalPlaces);
+    }
 }
