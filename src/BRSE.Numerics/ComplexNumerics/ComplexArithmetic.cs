@@ -1,3 +1,7 @@
+/**
+* Implementation of complex arithmetic memory-safe operations
+*/
+
 using BRSE.Core.Structures;
 
 namespace BRSE.Numerics.ComplexNumerics;
@@ -47,9 +51,41 @@ public static class ComplexArithmetic
         return new Complex(realPart, imagPart);
     }
 
-    // public static Complex MultiplyScaled(
-    //     Complex a,
-    //     Complex b);
+    public static Complex MultiplyScaled(Complex a, Complex b)
+    {
+        double scaleA = Math.Max(Math.Abs(a.Real), Math.Abs(a.Imaginary));
+        double scaleB = Math.Max(Math.Abs(b.Real), Math.Abs(b.Imaginary));
 
-    // public static double StableMagnitude(Complex value);
+        if (scaleA == 0.0 || scaleB == 0.0)
+        {
+            return new Complex(0.0, 0.0);
+        }
+
+        double aRealScaled = a.Real / scaleA;
+        double aImagScaled = a.Imaginary / scaleA;
+        double bRealScaled = b.Real / scaleB;
+        double bImagScaled = b.Imaginary / scaleB;
+
+        double realPart = (aRealScaled * bRealScaled - aImagScaled * bImagScaled) * scaleA * scaleB;
+        double imagPart = (aRealScaled * bImagScaled + aImagScaled * bRealScaled) * scaleA * scaleB;
+
+        return new Complex(realPart, imagPart);
+    }
+
+    public static double StableMagnitude(Complex value)
+    {
+        double realAbs = Math.Abs(value.Real);
+        double imagAbs = Math.Abs(value.Imaginary);
+
+        if (realAbs == 0.0 && imagAbs == 0.0)
+        {
+            return 0.0;
+        }
+
+        double scale = Math.Max(realAbs, imagAbs);
+        double scaledReal = value.Real / scale;
+        double scaledImag = value.Imaginary / scale;
+
+        return scale * Math.Sqrt(scaledReal * scaledReal + scaledImag * scaledImag);
+    }
 }
