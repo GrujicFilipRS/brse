@@ -185,6 +185,90 @@ public class ComplexRootsTests
         }
     }
 
+    [Theory]
+    [InlineData(0.5d, 0d, 1d, 0d)]
+    [InlineData(-0.5d, 0d, -1d, 0d)]
+    public void NewtonRaphson_finds_quadratic_complex_roots(
+        double initialReal,
+        double initialImaginary,
+        double expectedReal,
+        double expectedImaginary)
+    {
+        ComplexRootResult result = ComplexRootFinder.NewtonRaphson(
+            value => ComplexArithmetic.MultiplyScaled(value, value) - 1d,
+            value => 2d * value,
+            new Complex(initialReal, initialImaginary),
+            1e-10d,
+            100);
+
+        Assert.True(result.Converged);
+        Assert.InRange(result.Iterations, 1, 100);
+        Assert.True(result.Residual < 1e-8d);
+        AssertComplexEqual(expectedReal, expectedImaginary, result.Root, 8);
+    }
+
+    [Fact]
+    public void NewtonRaphson_finds_complex_root_for_complex_polynomial()
+    {
+        ComplexRootResult result = ComplexRootFinder.NewtonRaphson(
+            value => ComplexArithmetic.MultiplyScaled(value, value) + 1d,
+            value => 2d * value,
+            new Complex(0.5d, 0.5d),
+            1e-10d,
+            100);
+
+        Assert.True(result.Converged);
+        Assert.True(result.Residual < 1e-8d);
+        AssertComplexEqual(0d, 1d, result.Root, 8);
+    }
+
+    [Fact]
+    public void NewtonRaphson_stops_at_zero_derivative()
+    {
+        ComplexRootResult result = ComplexRootFinder.NewtonRaphson(
+            value => ComplexArithmetic.MultiplyScaled(value, value) - 1d,
+            _ => Complex.Zero,
+            new Complex(2d, 0d),
+            1e-10d,
+            100);
+
+        Assert.False(result.Converged);
+        Assert.Equal(0, result.Iterations);
+        AssertComplexEqual(2d, 0d, result.Root, 12);
+        Assert.Equal(3d, result.Residual, 12);
+    }
+
+    [Fact]
+    public void NewtonRaphson_reports_maximum_iteration_without_convergence()
+    {
+        ComplexRootResult result = ComplexRootFinder.NewtonRaphson(
+            _ => Complex.One,
+            _ => Complex.One,
+            Complex.Zero,
+            1e-10d,
+            3);
+
+        Assert.False(result.Converged);
+        Assert.Equal(3, result.Iterations);
+        Assert.Equal(1d, result.Residual, 12);
+    }
+
+    [Fact]
+    public void NewtonRaphson_honors_large_tolerance()
+    {
+        ComplexRootResult result = ComplexRootFinder.NewtonRaphson(
+            value => value - 2d,
+            _ => Complex.One,
+            Complex.Zero,
+            10d,
+            100);
+
+        Assert.True(result.Converged);
+        Assert.Equal(0, result.Iterations);
+        AssertComplexEqual(2d, 0d, result.Root, 12);
+        Assert.True(result.Residual < 1e-12d);
+    }
+
     private static Complex Raise(Complex value, int degree)
     {
         Complex result = Complex.One;
