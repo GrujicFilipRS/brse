@@ -1,0 +1,16 @@
+#!/bin/sh
+
+repo_root=$(git rev-parse --show-toplevel) || exit 1
+
+echo "Running dotnet tests for BRSE.slnx..."
+cd "$repo_root" || exit 1
+
+dotnet test "BRSE.slnx" --nologo
+status=$?
+
+if [ "$status" -ne 0 ]; then
+	echo "Pre-commit test failed. Commit aborted."
+	exit "$status"
+fi
+
+echo "All dotnet tests passed."
