@@ -170,6 +170,7 @@ BRSE/
 ├── examples/
 ├── README.md
 ├── LICENCE.txt
+├── pre-commit
 └── BRSE.slnx
 ```
 
