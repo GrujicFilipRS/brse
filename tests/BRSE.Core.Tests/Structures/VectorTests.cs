@@ -92,6 +92,69 @@ public class VectorTests
         Assert.True(new Vector4(1d, 2d, 3d, 4d) == new Vector4(1d, 2d, 3d, 4d));
     }
 
+    [Fact]
+    public void Vector_supports_n_dimensional_construction_and_string_conversion()
+    {
+        double[] values = [1d, 2d, 3d, 4d];
+        Vector byDimension = new(4);
+        Vector byValues = new(values);
+
+        Assert.Equal(4, byDimension.N);
+        Assert.Equal(new double[4], byDimension.Values);
+        Assert.Equal(4, byValues.N);
+        Assert.Equal(values, byValues.Values);
+        Assert.Equal("Vector(1, 2, 3, 4)", byValues.ToString());
+    }
+
+    [Fact]
+    public void Vector_supports_n_dimensional_arithmetic()
+    {
+        Vector a = new([1d, 2d, 3d]);
+        Vector b = new([4d, 5d, 6d]);
+
+        AssertVector(a + b, 5d, 7d, 9d);
+        AssertVector(a - b, -3d, -3d, -3d);
+        AssertVector(-a, -1d, -2d, -3d);
+        AssertVector(a * 2d, 2d, 4d, 6d);
+        AssertVector(2d * a, 2d, 4d, 6d);
+        AssertVector(a / 2d, 0.5d, 1d, 1.5d);
+    }
+
+    [Fact]
+    public void Vector_arithmetic_requires_matching_dimensions()
+    {
+        Vector threeDimensional = new([1d, 2d, 3d]);
+        Vector twoDimensional = new([1d, 2d]);
+
+        Assert.Throws<ArgumentException>(() => _ = threeDimensional + twoDimensional);
+        Assert.Throws<ArgumentException>(() => _ = threeDimensional - twoDimensional);
+    }
+
+    [Fact]
+    public void Vector_division_by_zero_is_rejected()
+    {
+        Vector vector = new([1d, 2d, 3d]);
+
+        Assert.Throws<DivideByZeroException>(() => _ = vector / 0d);
+    }
+
+    [Fact]
+    public void Vector_supports_equality_operators_equals_and_hash_codes()
+    {
+        Vector a = new([1d, 2d, 3d]);
+        Vector equal = new([1d, 2d, 3d]);
+        Vector differentValues = new([1d, 2d, 4d]);
+        Vector differentDimension = new([1d, 2d, 3d, 4d]);
+
+        Assert.True(a == equal);
+        Assert.True(a.Equals(equal));
+        Assert.True(a.Equals((object)equal));
+        Assert.False(a == differentValues);
+        Assert.False(a == differentDimension);
+        Assert.True(a != differentValues);
+        Assert.Equal(a.GetHashCode(), equal.GetHashCode());
+    }
+
     private static void AssertVector2(Vector2 actual, double x, double y)
     {
         Assert.Equal(x, actual.X, 5);
@@ -111,5 +174,11 @@ public class VectorTests
         Assert.Equal(y, actual.Y, 5);
         Assert.Equal(z, actual.Z, 5);
         Assert.Equal(w, actual.W, 5);
+    }
+
+    private static void AssertVector(Vector actual, params double[] expected)
+    {
+        Assert.Equal(expected.Length, actual.N);
+        Assert.Equal(expected, actual.Values);
     }
 }
