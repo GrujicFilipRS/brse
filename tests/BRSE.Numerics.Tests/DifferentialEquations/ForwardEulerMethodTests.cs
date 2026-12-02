@@ -1,6 +1,11 @@
 using BRSE.Numerics.DifferentialEquations;
 using System.Numerics;
 
+using BRSEVector2 = BRSE.Core.Structures.Vector2;
+using BRSEVector3 = BRSE.Core.Structures.Vector3;
+using BRSEVector4 = BRSE.Core.Structures.Vector4;
+using BRSEVector = BRSE.Core.Structures.Vector;
+
 namespace BRSE.Numerics.Tests.DifferentialEquations;
 
 public class ForwardEulerMethodTests
@@ -82,6 +87,65 @@ public class ForwardEulerMethodTests
         Assert.Equal(0.75d, state.Acceleration, 12);
     }
 
+    [Fact]
+    public void Solve_models_second_order_ivp_with_vector2_state()
+    {
+        Vector2Ode ode = new(
+            initialPosition: 1d,
+            initialVelocity: 0d);
+        ForwardEulerMethod<BRSEVector2> solver = new(delta: 0.1d);
+
+        BRSEVector2 state = solver.Solve(ode, 0.3d);
+
+        Assert.Equal(0.97d, state.X, 12);
+        Assert.Equal(-0.299d, state.Y, 12);
+    }
+
+    [Fact]
+    public void Solve_models_third_order_ivp_with_vector3_state()
+    {
+        Vector3Ode ode = new(
+            initialPosition: 0d,
+            initialVelocity: 0d,
+            initialAcceleration: 0d);
+        ForwardEulerMethod<BRSEVector3> solver = new(delta: 0.25d);
+
+        BRSEVector3 state = solver.Solve(ode, 0.75d);
+
+        Assert.Equal(0.015625d, state.X, 12);
+        Assert.Equal(0.1875d, state.Y, 12);
+        Assert.Equal(0.75d, state.Z, 12);
+    }
+
+    [Fact]
+    public void Solve_models_fourth_order_ivp_with_vector4_state()
+    {
+        Vector4Ode ode = new();
+        ForwardEulerMethod<BRSEVector4> solver = new(delta: 0.25d);
+
+        BRSEVector4 state = solver.Solve(ode, 1d);
+
+        Assert.Equal(0.00390625d, state.X, 12);
+        Assert.Equal(0.0625d, state.Y, 12);
+        Assert.Equal(0.375d, state.Z, 12);
+        Assert.Equal(1d, state.W, 12);
+    }
+
+    [Fact]
+    public void Solve_models_dynamic_order_ivp_with_vector_state()
+    {
+        DynamicVectorOde ode = new();
+        ForwardEulerMethod<BRSEVector> solver = new(delta: 0.25d);
+
+        BRSEVector state = solver.Solve(ode, 0.75d);
+
+        Assert.Equal(4, state.N);
+        Assert.Equal(0d, state.Values[0], 12);
+        Assert.Equal(0.015625d, state.Values[1], 12);
+        Assert.Equal(0.1875d, state.Values[2], 12);
+        Assert.Equal(0.75d, state.Values[3], 12);
+    }
+
     private sealed class TestOde(
         double initialState,
         double initialVariable,
@@ -120,6 +184,50 @@ public class ForwardEulerMethodTests
             double variable,
             ThreeComponentState state) =>
             new(state.Velocity, state.Acceleration, 1d);
+    }
+
+    private sealed class Vector2Ode(
+        double initialPosition,
+        double initialVelocity) : IODE<BRSE.Core.Structures.Vector2>
+    {
+        public BRSE.Core.Structures.Vector2 InitialState { get; } =
+            new(initialPosition, initialVelocity);
+        public double InitialVariable => 0d;
+
+        public BRSE.Core.Structures.Vector2 Derivate(double variable, BRSE.Core.Structures.Vector2 state) =>
+            new(state.Y, -state.X);
+    }
+
+    private sealed class Vector3Ode(
+        double initialPosition,
+        double initialVelocity,
+        double initialAcceleration) : IODE<BRSEVector3>
+    {
+        public BRSEVector3 InitialState { get; } =
+            new(initialPosition, initialVelocity, initialAcceleration);
+        public double InitialVariable => 0d;
+
+        public BRSEVector3 Derivate(double variable, BRSEVector3 state) =>
+            new(state.Y, state.Z, 1d);
+    }
+
+    private sealed class Vector4Ode : IODE<BRSEVector4>
+    {
+        public BRSEVector4 InitialState { get; } = new(0d, 0d, 0d, 0d);
+        public double InitialVariable => 0d;
+
+        public BRSEVector4 Derivate(double variable, BRSEVector4 state) =>
+            new(state.Y, state.Z, state.W, 1d);
+    }
+
+    private sealed class DynamicVectorOde : IODE<BRSEVector>
+    {
+        public BRSEVector InitialState { get; } =
+            new([0d, 0d, 0d, 0d]);
+        public double InitialVariable => 0d;
+
+        public BRSEVector Derivate(double variable, BRSEVector state) =>
+            new([state.Values[1], state.Values[2], state.Values[3], 1d]);
     }
 
     private readonly record struct TwoComponentState(
