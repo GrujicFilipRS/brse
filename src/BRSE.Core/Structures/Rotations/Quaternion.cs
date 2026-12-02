@@ -1,6 +1,16 @@
+using System.Numerics;
+
 namespace BRSE.Core.Structures;
 
-public struct Quaternion : IEquatable<Quaternion>
+public struct Quaternion :
+    IEquatable<Quaternion>,
+    IAdditionOperators<Quaternion, Quaternion, Quaternion>,
+    ISubtractionOperators<Quaternion, Quaternion, Quaternion>,
+    IUnaryNegationOperators<Quaternion, Quaternion>,
+    IMultiplyOperators<Quaternion, Quaternion, Quaternion>,
+    IMultiplyOperators<Quaternion, double, Quaternion>,
+    IDivisionOperators<Quaternion, Quaternion, Quaternion>,
+    IDivisionOperators<Quaternion, double, Quaternion>
 {
     public double X;
     public double Y;

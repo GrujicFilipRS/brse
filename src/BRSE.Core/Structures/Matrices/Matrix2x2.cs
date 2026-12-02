@@ -1,6 +1,15 @@
+using System.Numerics;
+
 namespace BRSE.Core.Structures;
 
-public struct Matrix2x2 : IEquatable<Matrix2x2>
+public struct Matrix2x2 :
+    IEquatable<Matrix2x2>,
+    IAdditionOperators<Matrix2x2, Matrix2x2, Matrix2x2>,
+    ISubtractionOperators<Matrix2x2, Matrix2x2, Matrix2x2>,
+    IUnaryNegationOperators<Matrix2x2, Matrix2x2>,
+    IMultiplyOperators<Matrix2x2, Matrix2x2, Matrix2x2>,
+    IMultiplyOperators<Matrix2x2, double, Matrix2x2>,
+    IDivisionOperators<Matrix2x2, double, Matrix2x2>
 {
     public double M11;
     public double M12;

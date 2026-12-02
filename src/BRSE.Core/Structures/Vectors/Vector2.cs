@@ -1,6 +1,14 @@
+using System.Numerics;
+
 namespace BRSE.Core.Structures;
 
-public struct Vector2 : IEquatable<Vector2>
+public struct Vector2 :
+    IEquatable<Vector2>,
+    IAdditionOperators<Vector2, Vector2, Vector2>,
+    ISubtractionOperators<Vector2, Vector2, Vector2>,
+    IUnaryNegationOperators<Vector2, Vector2>,
+    IMultiplyOperators<Vector2, double, Vector2>,
+    IDivisionOperators<Vector2, double, Vector2>
 {
     public double X;
     public double Y;

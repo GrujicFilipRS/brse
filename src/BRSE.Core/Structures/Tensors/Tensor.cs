@@ -1,6 +1,13 @@
+using System.Numerics;
+
 namespace BRSE.Core.Structures;
 
-public sealed class Tensor
+public sealed class Tensor :
+    IAdditionOperators<Tensor, Tensor, Tensor>,
+    ISubtractionOperators<Tensor, Tensor, Tensor>,
+    IUnaryNegationOperators<Tensor, Tensor>,
+    IMultiplyOperators<Tensor, double, Tensor>,
+    IDivisionOperators<Tensor, double, Tensor>
 {
     private readonly double[] _data;
     private readonly int[] _shape;

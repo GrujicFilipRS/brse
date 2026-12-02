@@ -1,6 +1,14 @@
+using System.Numerics;
+
 namespace BRSE.Core.Structures;
 
-public struct EulerAngles : IEquatable<EulerAngles>
+public struct EulerAngles :
+    IEquatable<EulerAngles>,
+    IAdditionOperators<EulerAngles, EulerAngles, EulerAngles>,
+    ISubtractionOperators<EulerAngles, EulerAngles, EulerAngles>,
+    IUnaryNegationOperators<EulerAngles, EulerAngles>,
+    IMultiplyOperators<EulerAngles, double, EulerAngles>,
+    IDivisionOperators<EulerAngles, double, EulerAngles>
 {
     public double Pitch;
     public double Yaw;

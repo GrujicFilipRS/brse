@@ -1,6 +1,15 @@
+using System.Numerics;
+
 namespace BRSE.Core.Structures;
 
-public readonly struct Complex : IEquatable<Complex>
+public readonly struct Complex :
+    IEquatable<Complex>,
+    IAdditionOperators<Complex, Complex, Complex>,
+    ISubtractionOperators<Complex, Complex, Complex>,
+    IUnaryNegationOperators<Complex, Complex>,
+    IMultiplyOperators<Complex, Complex, Complex>,
+    IDivisionOperators<Complex, Complex, Complex>,
+    IDivisionOperators<Complex, double, Complex>
 {
     public double Real { get; }
     public double Imaginary { get; }
