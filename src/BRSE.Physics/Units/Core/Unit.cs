@@ -4,7 +4,7 @@
  * @typeparam TKind The type of the quantity kind associated with this unit.
  */
 
-namespace BSRE.Physics.Units.Core;
+namespace BRSE.Physics.Units;
 
 public readonly record struct Unit<TKind>
     where TKind : IQuantityKind

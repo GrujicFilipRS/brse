@@ -1,7 +1,4 @@
-using BSRE.Physics.Units.Core;
-using BSRE.Physics.Units.Operations;
-using BSRE.Physics.Units.Quantities;
-using SIUnits = BSRE.Physics.Units.SI.Units;
+using BRSE.Physics.Units;
 
 namespace BRSE.Physics.Tests.Units;
 
@@ -10,14 +7,14 @@ public class QuantityTests
     [Fact]
     public void Quantity_stores_si_value_and_exposes_selected_unit_value()
     {
-        Quantity<Length> distance = new(1.5d, SIUnits.Kilometer);
+        Quantity<Length> distance = new(1.5d, UnitsSI.Kilometer);
 
         Assert.Equal(1500d, distance.SIValue, 10);
         Assert.Equal(1.5d, distance.Value, 10);
-        Assert.Equal(SIUnits.Kilometer, distance.Unit);
+        Assert.Equal(UnitsSI.Kilometer, distance.Unit);
         Assert.EndsWith(" km", distance.ToString());
 
-        Quantity<Length> inMeters = distance.ToUnit(SIUnits.Meter);
+        Quantity<Length> inMeters = distance.ToUnit(UnitsSI.Meter);
         Assert.Equal(1500d, inMeters.Value, 10);
         Assert.EndsWith(" m", inMeters.ToString());
     }
@@ -25,8 +22,8 @@ public class QuantityTests
     [Fact]
     public void Quantity_supports_same_kind_arithmetic()
     {
-        Quantity<Length> centimeters = new(100d, SIUnits.Centimeter);
-        Quantity<Length> meters = new(1d, SIUnits.Meter);
+        Quantity<Length> centimeters = new(100d, UnitsSI.Centimeter);
+        Quantity<Length> meters = new(1d, UnitsSI.Meter);
 
         Quantity<Length> sum = centimeters + meters;
         Assert.Equal(2d, sum.SIValue, 10);
@@ -46,19 +43,19 @@ public class QuantityTests
     [Fact]
     public void QuantityFromSI_uses_display_unit_without_reapplying_conversion()
     {
-        Quantity<Length> distance = Quantity<Length>.FromSI(1500d, SIUnits.Meter);
+        Quantity<Length> distance = Quantity<Length>.FromSI(1500d, UnitsSI.Meter);
 
         Assert.Equal(1500d, distance.SIValue, 10);
         Assert.Equal(1500d, distance.Value, 10);
-        Assert.Equal(1.5d, distance.ToUnit(SIUnits.Kilometer).Value, 10);
+        Assert.Equal(1.5d, distance.ToUnit(UnitsSI.Kilometer).Value, 10);
     }
 
     [Fact]
     public void QuantityOperations_multiply_checks_dimensions()
     {
         Unit<Area> squareMeter = new("m²", 1d);
-        Quantity<Length> length = new(3d, SIUnits.Meter);
-        Quantity<Length> width = new(4d, SIUnits.Meter);
+        Quantity<Length> length = new(3d, UnitsSI.Meter);
+        Quantity<Length> width = new(4d, UnitsSI.Meter);
 
         Quantity<Area> area = QuantityOperations.Multiply(length, width, squareMeter);
 
@@ -73,17 +70,17 @@ public class QuantityTests
     [Fact]
     public void QuantityOperations_divide_checks_zero_and_dimensions()
     {
-        Quantity<Length> distance = new(100d, SIUnits.Meter);
-        Quantity<Time> time = new(10d, SIUnits.Second);
+        Quantity<Length> distance = new(100d, UnitsSI.Meter);
+        Quantity<Time> time = new(10d, UnitsSI.Second);
         Quantity<Velocity> velocity =
-            QuantityOperations.Divide(distance, time, SIUnits.MetersPerSecond);
+            QuantityOperations.Divide(distance, time, UnitsSI.MetersPerSecond);
 
         Assert.Equal(10d, velocity.SIValue, 10);
         Assert.Equal(10d, velocity.Value, 10);
 
-        Quantity<Time> zeroTime = new(0d, SIUnits.Second);
+        Quantity<Time> zeroTime = new(0d, UnitsSI.Second);
         Assert.Throws<DivideByZeroException>(() =>
-            QuantityOperations.Divide(distance, zeroTime, SIUnits.MetersPerSecond));
+            QuantityOperations.Divide(distance, zeroTime, UnitsSI.MetersPerSecond));
 
         Unit<Energy> invalidEnergyUnit = new("J", 1d);
         Assert.Throws<InvalidOperationException>(() =>

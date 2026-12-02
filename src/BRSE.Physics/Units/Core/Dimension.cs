@@ -3,7 +3,7 @@
  * Each property corresponds to the exponent of the respective base unit in the dimensional analysis.
  */
 
-namespace BSRE.Physics.Units.Core;
+namespace BRSE.Physics.Units;
 
 public readonly record struct Dimension(
     int Length,

@@ -1,13 +1,11 @@
-using BSRE.Physics.Units.Core;
-
-namespace BSRE.Physics.Units.Quantities;
+namespace BRSE.Physics.Units;
 
 public readonly struct Dimensionless : IQuantityKind
 {
-    public static Dimension Dimension => Core.Dimension.Dimensionless;
+    public static Dimension Dimension => Dimension.Dimensionless;
 }
 
 public readonly struct Angle : IQuantityKind
 {
-    public static Dimension Dimension => Core.Dimension.Dimensionless;
+    public static Dimension Dimension => Dimension.Dimensionless;
 }

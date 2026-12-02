@@ -3,7 +3,7 @@
  * Each quantity kind is associated with a specific dimension in the SI system.
  */
 
-namespace BSRE.Physics.Units.Core;
+namespace BRSE.Physics.Units;
 
 public interface IQuantityKind
 {

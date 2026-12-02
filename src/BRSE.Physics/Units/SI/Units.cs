@@ -2,12 +2,9 @@
  * Contains definitions for various SI units of measurement and their associated quantity kinds.
  */
 
-using BSRE.Physics.Units.Core;
-using BSRE.Physics.Units.Quantities;
+namespace BRSE.Physics.Units;
 
-namespace BSRE.Physics.Units.SI;
-
-public static class Units
+public static class UnitsSI
 {
     // Length
     public static readonly Unit<Length> Meter =

@@ -3,10 +3,7 @@
  * The conversion is performed by first converting the source quantity to its SI equivalent and then converting it to the target unit.
  */
 
-using BSRE.Physics.Units.Core;
-using BSRE.Physics.Units.Quantities;
-
-namespace BSRE.Physics.Units.Conversion;
+namespace BRSE.Physics.Units;
 
 public static class UnitConverter
 {

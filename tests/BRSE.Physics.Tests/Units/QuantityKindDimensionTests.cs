@@ -1,5 +1,4 @@
-using BSRE.Physics.Units.Core;
-using BSRE.Physics.Units.Quantities;
+using BRSE.Physics.Units;
 
 namespace BRSE.Physics.Tests.Units;
 
@@ -34,8 +33,8 @@ public class QuantityKindDimensionTests
         [nameof(ThermalConductivity), ThermalConductivity.Dimension, new Dimension(1, 1, -3, 0, -1, 0, 0)],
         [nameof(GravitationalPotential), GravitationalPotential.Dimension, new Dimension(2, 0, -2, 0, 0, 0, 0)],
         [nameof(GravitationalConstant), GravitationalConstant.Dimension, new Dimension(3, -1, -2, 0, 0, 0, 0)],
-        [nameof(Dimensionless), Dimensionless.Dimension, BSRE.Physics.Units.Core.Dimension.Dimensionless],
-        [nameof(Angle), Angle.Dimension, BSRE.Physics.Units.Core.Dimension.Dimensionless]
+        [nameof(Dimensionless), Dimensionless.Dimension, Dimension.Dimensionless],
+        [nameof(Angle), Angle.Dimension, Dimension.Dimensionless]
     ];
 
     [Theory]

@@ -2,9 +2,7 @@
  * Provides operations for performing arithmetic on quantities of different kinds.
  */
 
-using BSRE.Physics.Units.Core;
-
-namespace BSRE.Physics.Units.Operations;
+namespace BRSE.Physics.Units;
 
 public static class QuantityOperations
 {

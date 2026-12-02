@@ -5,7 +5,7 @@
  * @typeparam TKind The kind of quantity (e.g., Length, Mass, Time).
  */
 
-namespace BSRE.Physics.Units.Core;
+namespace BRSE.Physics.Units;
 
 public readonly record struct Quantity<TKind>
     where TKind : IQuantityKind

@@ -1,6 +1,4 @@
-using BSRE.Physics.Units.Core;
-
-namespace BSRE.Physics.Units.Quantities;
+namespace BRSE.Physics.Units;
 
 public readonly struct GravitationalPotential : IQuantityKind
 {
