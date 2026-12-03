@@ -2,7 +2,7 @@ using System.Numerics;
 
 namespace BRSE.Numerics.DifferentialEquations;
 
-public class RungeKutta<TState> : ISolverMethod<TState>
+public class RK2<TState> : ISolverMethod<TState>
     where TState :
         IAdditionOperators<TState, TState, TState>,
         IMultiplyOperators<TState, double, TState>,
@@ -10,7 +10,7 @@ public class RungeKutta<TState> : ISolverMethod<TState>
 {
     private double Delta { get; }
 
-    public RungeKutta(double delta = 0.01)
+    public RK2(double delta = 0.01d)
     {
         Delta = delta;
     }
@@ -31,15 +31,7 @@ public class RungeKutta<TState> : ISolverMethod<TState>
                 currentVariable + step / 2,
                 state + k1 * (step / 2));
 
-            TState k3 = ode.Derivate(
-                currentVariable + step / 2,
-                state + k2 * (step / 2));
-
-            TState k4 = ode.Derivate(
-                currentVariable + step,
-                state + k3 * step);
-
-            state += (k1 + k2 * 2 + k3 * 2 + k4) * (step / 6);
+            state += k2 * step;
 
             currentVariable = step >= remaining
                 ? variable
