@@ -25,11 +25,17 @@ public class RungeKuttaTests
         Assert.Equal(1d, solver.Solve(ode, 1d), 12);
     }
 
-    [Theory]
-    [InlineData(1d)]
-    [InlineData(0.5d)]
-    public void Solve_returns_initial_state_without_derivative_calls_when_target_is_not_after_initial_variable(
-        double target)
+    [Fact]
+    public void Solve_integrates_backwards_using_negative_steps()
+    {
+        TestOde ode = new(0d, 1d, (variable, _) => variable);
+        RungeKutta<double> solver = new(delta: 0.25d);
+
+        Assert.Equal(-0.42d, solver.Solve(ode, 0.4d), 12);
+    }
+
+    [Fact]
+    public void Solve_returns_initial_state_without_derivative_calls_when_target_equals_initial_variable()
     {
         int derivativeCalls = 0;
         TestOde ode = new(1d, 1d, (_, _) =>
@@ -39,7 +45,7 @@ public class RungeKuttaTests
         });
         RungeKutta<double> solver = new();
 
-        Assert.Equal(1d, solver.Solve(ode, target));
+        Assert.Equal(1d, solver.Solve(ode, 1d));
         Assert.Equal(0, derivativeCalls);
     }
 

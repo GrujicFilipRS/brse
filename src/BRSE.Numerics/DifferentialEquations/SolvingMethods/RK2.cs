@@ -19,11 +19,13 @@ public class RK2<TState> : ISolverMethod<TState>
     {
         TState state = ode.InitialState;
         double currentVariable = ode.InitialVariable;
+        double direction = variable > currentVariable ? 1d : variable < currentVariable ? -1d : 0d;
 
-        while (currentVariable < variable)
+        while ((variable - currentVariable) * direction > 0d)
         {
             double remaining = variable - currentVariable;
-            double step = Math.Min(Delta, remaining);
+            double stepSize = Math.Min(Math.Abs(Delta), Math.Abs(remaining));
+            double step = Math.Sign(remaining) * stepSize;
 
             TState k1 = ode.Derivate(currentVariable, state);
 
@@ -33,7 +35,7 @@ public class RK2<TState> : ISolverMethod<TState>
 
             state += k2 * step;
 
-            currentVariable = step >= remaining
+            currentVariable = stepSize >= Math.Abs(remaining)
                 ? variable
                 : currentVariable + step;
         }

@@ -17,11 +17,21 @@ public class ForwardEulerMethod<TState> : ISolverMethod<TState>
     public TState Solve(IODE<TState> ode, double variable)
     {
         TState state = ode.InitialState;
+        double currentVariable = ode.InitialVariable;
+        double direction = variable > currentVariable ? 1d : variable < currentVariable ? -1d : 0d;
 
-        for (double currentVariable = ode.InitialVariable; currentVariable < variable; currentVariable += Delta)
+        while ((variable - currentVariable) * direction > 0d)
         {
+            double remaining = variable - currentVariable;
+            double stepSize = Math.Min(Math.Abs(Delta), Math.Abs(remaining));
+            double step = Math.Sign(remaining) * stepSize;
+
             TState derivative = ode.Derivate(currentVariable, state);
-            state += derivative * Delta;
+            state += derivative * step;
+
+            currentVariable = stepSize >= Math.Abs(remaining)
+                ? variable
+                : currentVariable + step;
         }
 
         return state;

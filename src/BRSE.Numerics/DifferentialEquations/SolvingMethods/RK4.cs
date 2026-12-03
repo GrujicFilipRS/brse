@@ -19,11 +19,13 @@ public class RungeKutta<TState> : ISolverMethod<TState>
     {
         TState state = ode.InitialState;
         double currentVariable = ode.InitialVariable;
+        double direction = variable > currentVariable ? 1d : variable < currentVariable ? -1d : 0d;
 
-        while (currentVariable < variable)
+        while ((variable - currentVariable) * direction > 0d)
         {
             double remaining = variable - currentVariable;
-            double step = Math.Min(Delta, remaining);
+            double stepSize = Math.Min(Math.Abs(Delta), Math.Abs(remaining));
+            double step = Math.Sign(remaining) * stepSize;
 
             TState k1 = ode.Derivate(currentVariable, state);
 
@@ -41,7 +43,7 @@ public class RungeKutta<TState> : ISolverMethod<TState>
 
             state += (k1 + k2 * 2 + k3 * 2 + k4) * (step / 6);
 
-            currentVariable = step >= remaining
+            currentVariable = stepSize >= Math.Abs(remaining)
                 ? variable
                 : currentVariable + step;
         }
