@@ -2,44 +2,55 @@ using System.Numerics;
 
 namespace BRSE.Numerics.DifferentialEquations;
 
-public class RK2<TState> : ISolverMethod<TState>
-    where TState :
-        IAdditionOperators<TState, TState, TState>,
-        IMultiplyOperators<TState, double, TState>,
-        IDivisionOperators<TState, double, TState>
+public class RK2<TState, TDerivative> :
+    IStepper<TState, TDerivative>,
+    ISolverMethod<TState, TDerivative>
 {
     private double Delta { get; }
 
     public RK2(double delta = 0.01d)
     {
-        Delta = delta;
+        Delta = SolverProgression.ValidateDelta(delta);
+    }
+
+    public TState Step(
+        IODE<TState, TDerivative> ode,
+        IStateSpace<TState, TDerivative> stateSpace,
+        double variable,
+        TState state,
+        double stepSize)
+    {
+        TDerivative k1 = ode.Derivate(variable, state);
+        TState midpoint = stateSpace.AddScaled(state, k1, stepSize / 2d);
+        TDerivative k2 = ode.Derivate(variable + stepSize / 2d, midpoint);
+        return stateSpace.AddScaled(state, k2, stepSize);
+    }
+
+    public TState Solve(
+        IODE<TState, TDerivative> ode,
+        IStateSpace<TState, TDerivative> stateSpace,
+        double variable)
+    {
+        return SolverProgression.Solve(this, Delta, ode, stateSpace, variable);
+    }
+}
+
+public class RK2<TState> :
+    RK2<TState, TState>,
+    ISolverMethod<TState>
+    where TState :
+        IAdditionOperators<TState, TState, TState>,
+        IMultiplyOperators<TState, double, TState>
+{
+    public RK2(double delta = 0.01d) : base(delta)
+    {
     }
 
     public TState Solve(IODE<TState> ode, double variable)
     {
-        TState state = ode.InitialState;
-        double currentVariable = ode.InitialVariable;
-        double direction = variable > currentVariable ? 1d : variable < currentVariable ? -1d : 0d;
-
-        while ((variable - currentVariable) * direction > 0d)
-        {
-            double remaining = variable - currentVariable;
-            double stepSize = Math.Min(Math.Abs(Delta), Math.Abs(remaining));
-            double step = Math.Sign(remaining) * stepSize;
-
-            TState k1 = ode.Derivate(currentVariable, state);
-
-            TState k2 = ode.Derivate(
-                currentVariable + step / 2,
-                state + k1 * (step / 2));
-
-            state += k2 * step;
-
-            currentVariable = stepSize >= Math.Abs(remaining)
-                ? variable
-                : currentVariable + step;
-        }
-
-        return state;
+        return base.Solve(
+            ode,
+            new OperatorStateSpace<TState, TState>(),
+            variable);
     }
 }

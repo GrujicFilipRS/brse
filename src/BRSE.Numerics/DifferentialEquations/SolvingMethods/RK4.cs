@@ -2,52 +2,67 @@ using System.Numerics;
 
 namespace BRSE.Numerics.DifferentialEquations;
 
-public class RungeKutta<TState> : ISolverMethod<TState>
-    where TState :
-        IAdditionOperators<TState, TState, TState>,
-        IMultiplyOperators<TState, double, TState>,
-        IDivisionOperators<TState, double, TState>
+public class RungeKutta<TState, TDerivative> :
+    IStepper<TState, TDerivative>,
+    ISolverMethod<TState, TDerivative>
 {
     private double Delta { get; }
 
-    public RungeKutta(double delta = 0.01)
+    public RungeKutta(double delta = 0.01d)
     {
-        Delta = delta;
+        Delta = SolverProgression.ValidateDelta(delta);
+    }
+
+    public TState Step(
+        IODE<TState, TDerivative> ode,
+        IStateSpace<TState, TDerivative> stateSpace,
+        double variable,
+        TState state,
+        double stepSize)
+    {
+        TDerivative k1 = ode.Derivate(variable, state);
+        TState state2 = stateSpace.AddScaled(state, k1, stepSize / 2d);
+        TDerivative k2 = ode.Derivate(variable + stepSize / 2d, state2);
+        TState state3 = stateSpace.AddScaled(state, k2, stepSize / 2d);
+        TDerivative k3 = ode.Derivate(variable + stepSize / 2d, state3);
+        TState state4 = stateSpace.AddScaled(state, k3, stepSize);
+        TDerivative k4 = ode.Derivate(variable + stepSize, state4);
+
+        (TDerivative Derivative, double Weight)[] terms =
+        [
+            (k1, 1d / 6d),
+            (k2, 1d / 3d),
+            (k3, 1d / 3d),
+            (k4, 1d / 6d)
+        ];
+        return stateSpace.AddScaled(state, stateSpace.Combine(terms), stepSize);
+    }
+
+    public TState Solve(
+        IODE<TState, TDerivative> ode,
+        IStateSpace<TState, TDerivative> stateSpace,
+        double variable)
+    {
+        return SolverProgression.Solve(this, Delta, ode, stateSpace, variable);
+    }
+}
+
+public class RungeKutta<TState> :
+    RungeKutta<TState, TState>,
+    ISolverMethod<TState>
+    where TState :
+        IAdditionOperators<TState, TState, TState>,
+        IMultiplyOperators<TState, double, TState>
+{
+    public RungeKutta(double delta = 0.01d) : base(delta)
+    {
     }
 
     public TState Solve(IODE<TState> ode, double variable)
     {
-        TState state = ode.InitialState;
-        double currentVariable = ode.InitialVariable;
-        double direction = variable > currentVariable ? 1d : variable < currentVariable ? -1d : 0d;
-
-        while ((variable - currentVariable) * direction > 0d)
-        {
-            double remaining = variable - currentVariable;
-            double stepSize = Math.Min(Math.Abs(Delta), Math.Abs(remaining));
-            double step = Math.Sign(remaining) * stepSize;
-
-            TState k1 = ode.Derivate(currentVariable, state);
-
-            TState k2 = ode.Derivate(
-                currentVariable + step / 2,
-                state + k1 * (step / 2));
-
-            TState k3 = ode.Derivate(
-                currentVariable + step / 2,
-                state + k2 * (step / 2));
-
-            TState k4 = ode.Derivate(
-                currentVariable + step,
-                state + k3 * step);
-
-            state += (k1 + k2 * 2 + k3 * 2 + k4) * (step / 6);
-
-            currentVariable = stepSize >= Math.Abs(remaining)
-                ? variable
-                : currentVariable + step;
-        }
-
-        return state;
+        return base.Solve(
+            ode,
+            new OperatorStateSpace<TState, TState>(),
+            variable);
     }
 }

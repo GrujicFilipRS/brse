@@ -1,9 +1,5 @@
 namespace BRSE.Numerics.DifferentialEquations;
 
-public interface IODE<TState>
+public interface IODE<TState> : IODE<TState, TState>
 {
-    TState InitialState { get; }
-    double InitialVariable { get; }
-
-    TState Derivate(double variable, TState state);
 }
