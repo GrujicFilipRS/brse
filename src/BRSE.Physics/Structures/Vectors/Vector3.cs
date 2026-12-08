@@ -2,7 +2,7 @@ using BRSE.Physics.Units;
 
 namespace BRSE.Physics.Structures;
 
-public readonly struct Vector3<TKind>
+public readonly struct Vector3<TKind> : IEquatable<Vector3<TKind>>
     where TKind : IQuantityKind
 {
     public Quantity<TKind> X { get; }
@@ -63,6 +63,38 @@ public readonly struct Vector3<TKind>
             -vector.Y,
             -vector.Z
         );
+    }
+
+    public override bool Equals(object? obj)
+    {
+        return obj is Vector3<TKind> other && Equals(other);
+    }
+
+    public bool Equals(Vector3<TKind> other)
+    {
+        return X.Equals(other.X) &&
+               Y.Equals(other.Y) &&
+               Z.Equals(other.Z);
+    }
+
+    public static bool operator ==(Vector3<TKind> left, Vector3<TKind> right)
+    {
+        return left.Equals(right);
+    }
+
+    public static bool operator !=(Vector3<TKind> left, Vector3<TKind> right)
+    {
+        return !left.Equals(right);
+    }
+
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(X, Y, Z);
+    }
+
+    public override string ToString()
+    {
+        return $"Vector3({X}, {Y}, {Z})";
     }
 }
 

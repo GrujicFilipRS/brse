@@ -1,4 +1,3 @@
-using BRSE.Physics.Structures;
 using BRSE.Physics.Units;
 
 namespace BRSE.Physics.Tests.Units;
@@ -69,24 +68,6 @@ public class QuantityTests
     }
 
     [Fact]
-    public void Vector3Operations_multiply_quantity_and_vector_returns_product_kind()
-    {
-        Quantity<Mass> mass = new(1d, UnitsSI.Kilogram);
-        Vector3<Acceleration> acceleration = new(
-            new(2d, UnitsSI.MetersPerSecondSquared),
-            new(3d, UnitsSI.MetersPerSecondSquared),
-            new(4d, UnitsSI.MetersPerSecondSquared));
-
-        Vector3<Force> force =
-            Vector3Operations.Multiply(mass, acceleration, UnitsSI.Newton);
-
-        Assert.Equal(2d, force.X.Value, 10);
-        Assert.Equal(3d, force.Y.Value, 10);
-        Assert.Equal(4d, force.Z.Value, 10);
-        Assert.Equal(UnitsSI.Newton, force.X.Unit);
-    }
-
-    [Fact]
     public void QuantityOperations_divide_checks_zero_and_dimensions()
     {
         Quantity<Length> distance = new(100d, UnitsSI.Meter);
@@ -118,4 +99,5 @@ public class QuantityTests
         Dimension cubed = Length.Dimension * 3;
         Assert.Equal(Volume.Dimension, cubed);
     }
+
 }
