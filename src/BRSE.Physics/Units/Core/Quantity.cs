@@ -67,6 +67,14 @@ public readonly record struct Quantity<TKind>
         );
     }
 
+    public static Quantity<TKind> operator -(Quantity<TKind> quantity)
+    {
+        return FromSI(
+            -quantity.SIValue,
+            quantity.Unit
+        );
+    }
+
     public static Quantity<TKind> operator *(
         Quantity<TKind> a,
         double scalar)
