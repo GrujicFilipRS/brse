@@ -19,6 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\BRSE.Numerics\BRSE.Numerics.csproj" />
     <ProjectReference Include="..\..\src\BRSE.Physics\BRSE.Physics.csproj" />
   </ItemGroup>
 

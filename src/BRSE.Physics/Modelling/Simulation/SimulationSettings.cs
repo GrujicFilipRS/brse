@@ -17,14 +17,19 @@ public sealed class SimulationSettings
         Quantity<Time> stepSize,
         Quantity<Time>? outputInterval = null)
     {
-        if (duration.Value <= 0)
+        if (!double.IsFinite(duration.SIValue) || duration.SIValue <= 0)
             throw new ArgumentOutOfRangeException(nameof(duration));
 
-        if (stepSize.Value <= 0)
+        if (!double.IsFinite(stepSize.SIValue) || stepSize.SIValue <= 0)
             throw new ArgumentOutOfRangeException(nameof(stepSize));
+
+        Quantity<Time> resolvedOutputInterval = outputInterval ?? stepSize;
+        if (!double.IsFinite(resolvedOutputInterval.SIValue)
+            || resolvedOutputInterval.SIValue <= 0)
+            throw new ArgumentOutOfRangeException(nameof(outputInterval));
 
         Duration = duration;
         StepSize = stepSize;
-        OutputInterval = outputInterval ?? stepSize;
+        OutputInterval = resolvedOutputInterval;
     }
 }

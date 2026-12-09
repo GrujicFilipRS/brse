@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\BRSE.Numerics\BRSE.Numerics.csproj" />
+  </ItemGroup>
+
 </Project>
