@@ -142,10 +142,10 @@ BRSE/
 │   │   ├── Structures/
 │   │   └── Coordinates/
 │   ├── BRSE.Physics/
-│   │   ├── Units/
-│   │   ├── Mechanics/
-│   │   ├── FluidDynamics/
-│   │   └── Atmosphere/
+│   │   ├── Fields/
+│   │   ├── Modelling/
+│   │   ├── Structures/
+│   │   └── Units/
 │   ├── BRSE.Numerics/
 │   │   ├── Solvers/
 │   │   ├── Integration/
