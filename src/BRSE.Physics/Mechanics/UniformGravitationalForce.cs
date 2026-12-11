@@ -13,7 +13,7 @@ public sealed class UniformGravitationalForce<TSystem, TState> : IForce<TSystem,
         IPhysicalEnvironment environment,
         Quantity<Time> time)
     {
-        if (environment is not IGravitationalEnvironment gravitationalEnvironment)
+        if (environment is not IHasGravitationalField gravitationalEnvironment)
             throw new ArgumentException(
                 "The environment must provide a gravitational field.",
                 nameof(environment));
