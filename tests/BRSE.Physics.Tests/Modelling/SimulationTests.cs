@@ -76,7 +76,6 @@ public class SimulationTests
 
     private sealed class TestSystem : IPhysicalSystem
     {
-        public Quantity<Mass> Mass => new(1d, UnitsSI.Kilogram);
     }
 
     private readonly record struct TestState(double Value) : IPhysicalState;

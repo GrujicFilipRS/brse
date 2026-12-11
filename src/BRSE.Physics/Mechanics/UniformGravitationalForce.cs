@@ -5,8 +5,7 @@ using BRSE.Physics.Units;
 namespace BRSE.Physics.Mechanics;
 
 public sealed class UniformGravitationalForce<TSystem, TState> : IForce<TSystem, TState>
-    where TSystem : IPhysicalSystem
-    where TState : IPhysicalState
+    where TSystem : IHasMass
 {
     public Vector3<Force> Evaluate(
         TSystem system,
@@ -14,8 +13,12 @@ public sealed class UniformGravitationalForce<TSystem, TState> : IForce<TSystem,
         IPhysicalEnvironment environment,
         Quantity<Time> time)
     {
-        Vector3<Acceleration> gravity = environment.GravitationalField;
+        if (environment is not IGravitationalEnvironment gravitationalEnvironment)
+            throw new ArgumentException(
+                "The environment must provide a gravitational field.",
+                nameof(environment));
 
+        Vector3<Acceleration> gravity = gravitationalEnvironment.GravitationalField;
         return Vector3Operations.Multiply(system.Mass, gravity, UnitsSI.Newton);
     }
 }

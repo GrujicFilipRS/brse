@@ -4,8 +4,6 @@ using BRSE.Physics.Units;
 namespace BRSE.Physics.Modelling;
 
 public sealed class Simulation<TSystem, TState, TDerivative>
-    where TSystem : IPhysicalSystem
-    where TState : IPhysicalState
 {
     public IPhysicalModel<TSystem, TState, TDerivative> Model { get; }
 
