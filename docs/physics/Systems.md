@@ -4,6 +4,11 @@
 мења током времена. `Simulation.Run()` нумерички интегрише тај модел и враћа
 временске узорке стања.
 
+Модели, стања, силе и окружења припадају простору имена `BRSE.Physics.Modelling`
+(пројекат `BRSE.Physics`). Типови `Simulation`, `SimulationSettings`,
+`SimulationResult` и `SimulationSample` налазе се у простору имена и пројекту
+`BRSE.Simulation`, који зависи од `BRSE.Physics` и `BRSE.Numerics`.
+
 ## Основни типови
 
 - `IPhysicalSystem` је општа ознака за физички систем. Не захтева масу или
@@ -44,6 +49,7 @@
 using BRSE.Numerics.DifferentialEquations;
 using BRSE.Physics.Modelling;
 using BRSE.Physics.Units;
+using BRSE.Simulation;
 
 public sealed class Body : IHasMass
 {

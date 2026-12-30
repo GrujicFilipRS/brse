@@ -1,7 +1,8 @@
 using BRSE.Numerics.DifferentialEquations;
+using BRSE.Physics.Modelling;
 using BRSE.Physics.Units;
 
-namespace BRSE.Physics.Modelling;
+namespace BRSE.Simulation;
 
 public sealed class Simulation<TSystem, TState, TDerivative>
 {

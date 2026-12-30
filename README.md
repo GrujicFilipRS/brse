@@ -158,6 +158,7 @@ BRSE/
 │   ├── BRSE.Core.Tests/
 │   ├── BRSE.Physics.Tests/
 │   ├── BRSE.Numerics.Tests/
+│   ├── BRSE.Simulation.Tests/
 │   └── BRSE.Integration.Tests/
 ├── benchmarks/
 │   └── BRSE.Benchmarks/

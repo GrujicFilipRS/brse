@@ -1,4 +1,4 @@
-namespace BRSE.Physics.Modelling;
+namespace BRSE.Simulation;
 
 public sealed class SimulationResult<TState>
 {

@@ -1,6 +1,6 @@
 using BRSE.Physics.Units;
 
-namespace BRSE.Physics.Modelling;
+namespace BRSE.Simulation;
 
 public readonly record struct SimulationSample<TState>(
     Quantity<Time> Time,
