@@ -13,6 +13,11 @@ public readonly record struct Unit<TKind>
     public double ConversionFactor { get; }
     public double Offset { get; }
 
+    // Unit for differences between two values, where the offset cancels out.
+    // For example, 20 °C - 10 °C is 10 Δ°C, not 10 °C.
+    public Unit<TKind> DifferenceUnit =>
+        Offset == 0 ? this : new($"Δ{Symbol}", ConversionFactor);
+
     public Unit(
         string symbol,
         double conversionFactor,

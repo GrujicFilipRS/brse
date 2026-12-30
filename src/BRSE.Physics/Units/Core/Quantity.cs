@@ -51,9 +51,14 @@ public readonly record struct Quantity<TKind>
         Quantity<TKind> a,
         Quantity<TKind> b)
     {
+        // Adding a difference to an offset value (Δ°C + °C) gives an offset value.
+        Unit<TKind> unit = a.Unit.Offset == 0 && b.Unit.Offset != 0
+            ? b.Unit
+            : a.Unit;
+
         return FromSI(
             a.SIValue + b.SIValue,
-            a.Unit
+            unit
         );
     }
 
@@ -61,9 +66,14 @@ public readonly record struct Quantity<TKind>
         Quantity<TKind> a,
         Quantity<TKind> b)
     {
+        // Subtracting two offset values (°C - °C) cancels the offset.
+        Unit<TKind> unit = b.Unit.Offset == 0
+            ? a.Unit
+            : a.Unit.DifferenceUnit;
+
         return FromSI(
             a.SIValue - b.SIValue,
-            a.Unit
+            unit
         );
     }
 

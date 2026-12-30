@@ -41,6 +41,57 @@ public class QuantityTests
     }
 
     [Fact]
+    public void Subtracting_celsius_temperatures_gives_a_difference_without_offset()
+    {
+        Quantity<Temperature> warm = new(20d, UnitsSI.Celsius);
+        Quantity<Temperature> cold = new(10d, UnitsSI.Celsius);
+
+        Quantity<Temperature> difference = warm - cold;
+
+        Assert.Equal(10d, difference.SIValue, 10);
+        Assert.Equal(10d, difference.Value, 10);
+        Assert.Equal(UnitsSI.Celsius.DifferenceUnit, difference.Unit);
+        Assert.EndsWith(" Δ°C", difference.ToString());
+        Assert.Equal(-10d, (cold - warm).Value, 10);
+        Assert.Equal(5d, (difference / 2d).Value, 10);
+    }
+
+    [Fact]
+    public void Celsius_temperature_can_be_shifted_by_a_difference()
+    {
+        Quantity<Temperature> temperature = new(20d, UnitsSI.Celsius);
+        Quantity<Temperature>[] steps =
+        [
+            new(5d, UnitsSI.Celsius.DifferenceUnit),
+            new(5d, UnitsSI.Kelvin)
+        ];
+
+        foreach (Quantity<Temperature> step in steps)
+        {
+            Quantity<Temperature>[] raised = [temperature + step, step + temperature];
+            foreach (Quantity<Temperature> result in raised)
+            {
+                Assert.Equal(25d, result.Value, 10);
+                Assert.Equal(UnitsSI.Celsius, result.Unit);
+            }
+
+            Assert.Equal(15d, (temperature - step).Value, 10);
+            Assert.Equal(UnitsSI.Celsius, (temperature - step).Unit);
+        }
+    }
+
+    [Fact]
+    public void Celsius_temperatures_can_be_averaged()
+    {
+        Quantity<Temperature> average =
+            (new Quantity<Temperature>(20d, UnitsSI.Celsius)
+             + new Quantity<Temperature>(10d, UnitsSI.Celsius)) / 2d;
+
+        Assert.Equal(15d, average.Value, 10);
+        Assert.Equal(UnitsSI.Celsius, average.Unit);
+    }
+
+    [Fact]
     public void QuantityFromSI_uses_display_unit_without_reapplying_conversion()
     {
         Quantity<Length> distance = Quantity<Length>.FromSI(1500d, UnitsSI.Meter);
