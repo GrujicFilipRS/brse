@@ -167,3 +167,38 @@ SimulationSettings settingsWithoutInitialSample = new(
 појмом. Систем може истовремено да комбинује стабилна системска својства,
 на пример `IHasMass` и `IHasMomentOfInertia`. Положај и брзина се не изражавају
 кроз овакве интерфејсе јер се обично налазе у стању.
+
+## Кретање материјалне тачке
+
+`PointMassModel<TSystem>` је готов модел транслаторног кретања тела са масом.
+Он сам позива све прослеђене силе, сабира их и рачуна убрзање `a = ΣF / m`.
+Стање `PointMassState` садржи положај и брзину, а `PointMassStateSpace` је
+одговарајући простор стања. Ротација тела није обухваћена.
+
+У примеру је `Ball` систем који имплементира `IHasMass`, а `UniformGravity`
+окружење које имплементира `IGravitationalEnvironment`. Поред простора имена
+из првог примера потребни су и `BRSE.Physics.Mechanics` и
+`BRSE.Physics.Structures`.
+
+```csharp
+PointMassState initialState = new(
+    new Vector3<Length>(
+        new(0d, UnitsSI.Meter),
+        new(0d, UnitsSI.Meter),
+        new(0d, UnitsSI.Meter)),
+    new Vector3<Velocity>(
+        new(30d, UnitsSI.MetersPerSecond),
+        new(0d, UnitsSI.MetersPerSecond),
+        new(40d, UnitsSI.MetersPerSecond)));
+
+PointMassModel<Ball> model = new(
+    new Ball(),
+    initialState,
+    new UniformGravity(),
+    [new UniformGravitationalForce<Ball, PointMassState>()]);
+
+Simulation<Ball, PointMassState, PointMassDerivative> simulation = new(
+    model,
+    settings,
+    new PointMassStateSpace());
+```
